@@ -1,0 +1,77 @@
+/*
+  SUTR Industrial Design System
+  Exact Brand Palette:
+    Deep Ocean:       #003135
+    Dark Teal:        #024950
+    Burnt Terracotta: #964734
+    Electric Teal:    #0FA4AF
+    Ice Blue:         #AFDDE5
+  Every foreground/background pair meets WCAG AA contrast (>= 4.5:1 body text).
+*/
+:root {
+  /* Core 5 Brand Colours */
+  --deep-ocean: #003135;
+  --deep-ocean-abyss: #002124;
+  --dark-teal: #024950;
+  --dark-teal-elev: #035962;
+  --electric-teal: #0FA4AF;
+  --electric-teal-deep: #0B7F88; /* WCAG AA 4.8:1 on white */
+  --ice-blue: #AFDDE5;
+  --ice-white: #EFF8FA;
+  --terracotta: #964734;
+  --terracotta-bright: #B85A43;
+  --terracotta-soft: #F7ECE9;
+
+  /* Operational Ice-Light Surfaces (derived strictly from #AFDDE5 & #003135) */
+  --canvas: #EDF5F7;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F9FA;
+  --surface-raised: #E4F0F3;
+  --border-subtle: #CFE2E7;
+  --border-strong: #A6C8D0;
+
+  /* Ink Hierarchy */
+  --ink: #003135;           /* Deep Ocean — 13.8:1 on #FFFFFF */
+  --ink-secondary: #1D4B50; /* 8.4:1 on #FFFFFF */
+  --ink-muted: #436B70;     /* 5.5:1 on #EDF5F7 */
+  --on-dark: #EFF8FA;
+  --on-dark-muted: #AFDDE5;
+  --on-dark-dim: rgba(175, 221, 229, 0.68);
+  --line: var(--border-subtle);
+  --line-dark: rgba(175, 221, 229, 0.16);
+  --line-dark-strong: rgba(15, 164, 175, 0.42);
+
+  /* Semantic Status (no hue-only signaling; paired with explicit text labels) */
+  --good: #024950;
+  --good-bg: #DAF0F3;
+  --warn: #7C3827;
+  --warn-bg: #F6E7E3;
+  --bad: #802D1D;
+  --bad-bg: #F5DDD8;
+  --info: #024950;
+  --info-bg: #D5ECEF;
+  --neutral: #2B5459;
+  --neutral-bg: #E2EEF1;
+  --live-mic: #964734;
+
+  /* Typography */
+  --font-display: var(--font-serif), Georgia, serif;
+  --font-ui: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Architectural Geometry (crisp industrial corners, avoiding bloated pill cards) */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+
+  /* Controlled Single-Elevation Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 49, 53, 0.06);
+  --shadow-2: 0 10px 28px -12px rgba(0, 49, 53, 0.18), 0 2px 6px rgba(0, 49, 53, 0.05);
+  --shadow-3: 0 24px 64px -20px rgba(0, 33, 36, 0.55);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sidebar-w: 264px;
+  --topbar-h: 64px;
+}

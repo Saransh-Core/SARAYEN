@@ -1,0 +1,53 @@
+{
+  "model": "gemma3:4b",
+  "note": "Synthetic macOS-voice audio, not human speech",
+  "cases": [
+    {
+      "file": "hi_stock",
+      "heard": "maggi के पचास carton stop में जोड़ो",
+      "sttMs": 600,
+      "tool": "adjust_stock",
+      "status": "confirm",
+      "provider": "ollama:gemma3:4b",
+      "reply": "मैगी नूडल्स में 50 कार्टन जोड़ूँगा (42 ऑन-हैंड → 92; 0 रिज़र्व)। कन्फर्म करूँ?",
+      "ttsMs": 677
+    },
+    {
+      "file": "hi_balance",
+      "heard": "शर्मा जनरल स्तौर का कितना उधार है",
+      "tool": "get_balance",
+      "status": "info",
+      "provider": "rules (fast path)",
+      "reply": "आपका ₹8,025 उधार बाकी है, 1 बिल में। ₹2,000 सत्यापन के लिए बाकी है।"
+    },
+    {
+      "file": "hinglish_order",
+      "heard": "this carton maggie भेज दो",
+      "tool": "draft_add",
+      "status": "clarify",
+      "reply": "मैगी नूडल्स के कितने कार्टन?"
+    },
+    {
+      "file": "en_order",
+      "heard": "please book ten cottons of maggie and five cottons of fortune while for sure mar general store",
+      "tool": "draft_add",
+      "status": "clarify",
+      "reply": "Which retailer is this for? Sharma General Store / Gupta Kirana Store / Khandelwal Traders"
+    },
+    {
+      "file": "en_pay",
+      "heard": "गुप्ता store पेड five thousand rupees record the payment",
+      "tool": "record_payment",
+      "status": "confirm",
+      "reply": "गुप्ता किराना स्टोर से ₹5,000 मिले (Cash), सत्यापित दर्ज करूँगा। कन्फर्म करूँ?"
+    },
+    {
+      "file": "hinglish_deliv",
+      "heard": "शर्मा स्तौर के दस कार्टन में से नौ डिलीवर हुए एक मेसिंग है",
+      "tool": "delivery_report",
+      "status": "confirm",
+      "provider": "ollama:gemma3:4b",
+      "reply": "डिलीवरी पूरी करूँ? मैगी नूडल्स: 10 में से 9 डिलीवर, 1 कम। इनवॉइस ₹7,560 का बनेगा। कन्फर्म करूँ?"
+    }
+  ]
+}

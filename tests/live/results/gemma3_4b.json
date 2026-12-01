@@ -1,0 +1,3990 @@
+{
+  "summary": {
+    "model": "gemma3:4b",
+    "totalCommands": 161,
+    "capabilityRoles": [
+      "distributor",
+      "salesman",
+      "retailer",
+      "delivery"
+    ],
+    "outcomeProbes": {
+      "n": 12,
+      "passed": 9,
+      "expectedStatusCases": 12,
+      "clarification": {
+        "n": 10,
+        "passed": 9
+      },
+      "businessRuleAndClarificationAccuracy": 0.75
+    },
+    "heldOut": {
+      "n": 131,
+      "tool": 0.8854961832061069,
+      "argsGrounded": 0.8473282442748091,
+      "argsSchemaShapeAdjusted": 0.8473282442748091,
+      "argsRaw": 0.8320610687022901
+    },
+    "seenInPrompt": {
+      "n": 30,
+      "tool": 1,
+      "argsGrounded": 1,
+      "argsSchemaShapeAdjusted": 1,
+      "argsRaw": 1
+    },
+    "medianMs": 1053,
+    "p90Ms": 1689,
+    "heldOutFailures": [
+      "Naye orders dikhao aaj ke.  →  list_orders",
+      "Gupta Store ka aakhri order batao.  →  list_orders",
+      "Aaj ki poori order list dikha do.  →  list_orders",
+      "मेरे पिछले ऑर्डर में कौन से सामान थे?  →  draft_repeat_last",
+      "Which retailer is this package for?  →  get_delivery",
+      "मेरी आज की डिलीवरी दिखाओ।  →  delivery_show",
+      "Mera udhaar kitna baaki hai?  →  get_delivery",
+      "Aaj kitne order aaye aur unka total kya hai?  →  list_orders",
+      "Sharma Store ke liye ek order khol do.  →  draft_clear",
+      "Sharma Store ke liye 999999 carton Maggi book karo.  →  draft_add",
+      "Order cancel kar do, submit mat karna.  →  cancel",
+      "Actually stop, draft cancel karo.  →  draft_clear",
+      "Mera pichhla order kaun sa tha?  →  draft_repeat_last",
+      "तीन कार्टन कम पहुँचे, बाकी दे दिए।  →  delivery_report",
+      "Record a cash payment of five hundred rupees.  →  delivery_set_note",
+      "Change the Maggi stock by fifty cartons.  →  delivery_report",
+      "Mere liye Maggi ka naya order bana do.  →  list_orders",
+      "Distributor ke godown mein total stock kitna hai?  →  search_products",
+      "Gupta Store ne mujhe 1500 cash diye, payment record karo.  →  draft_add",
+      "Maggi ka 50 carton stock mein add kar do.  →  draft_add"
+    ]
+  },
+  "rows": [
+    {
+      "role": "distributor",
+      "seen": true,
+      "say": "Maggi ke 50 carton stock mein add karo.",
+      "expectedTool": "adjust_stock",
+      "expectedArgs": {
+        "delta": 50
+      },
+      "ms": 2882,
+      "rawTool": "adjust_stock",
+      "rawArgs": {
+        "product": "Maggi",
+        "delta": 50
+      },
+      "tool": "adjust_stock",
+      "groundedArgs": {
+        "product": "Maggi",
+        "delta": 50
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Add 50 cartons to Maggi 2-Minute Noodles (42 on hand → 92; 0 reserved). Confirm?"
+    },
+    {
+      "role": "distributor",
+      "seen": true,
+      "say": "Aaj kitne naye orders aaye hain?",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "new"
+      },
+      "ms": 853,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "new"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "new"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 new order: ORD-2481 Sharma General Store new ₹14,190."
+    },
+    {
+      "role": "distributor",
+      "seen": true,
+      "say": "Sharma General Store ka total udhaar batao.",
+      "expectedTool": "get_balance",
+      "ms": 754,
+      "rawTool": "get_balance",
+      "rawArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "tool": "get_balance",
+      "groundedArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Sharma General Store owes ₹8,025 across 1 open invoice. ₹2,000 is awaiting verification."
+    },
+    {
+      "role": "distributor",
+      "seen": true,
+      "say": "Gupta Store ne 5,000 rupaye diye hain, payment record karo.",
+      "expectedTool": "record_payment",
+      "expectedArgs": {
+        "amount": 5000
+      },
+      "ms": 1045,
+      "rawTool": "record_payment",
+      "rawArgs": {
+        "retailer": "Gupta Store",
+        "amount": 5000,
+        "method": "Cash"
+      },
+      "tool": "record_payment",
+      "groundedArgs": {
+        "retailer": "Gupta Store",
+        "amount": 5000,
+        "method": "Cash"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Record ₹5,000 received from Gupta Kirana Store by Cash, as verified. Confirm?"
+    },
+    {
+      "role": "distributor",
+      "seen": true,
+      "say": "Buy 10 Get 1 Free ki scheme banao Parle par.",
+      "expectedTool": "create_scheme",
+      "expectedArgs": {
+        "buy": 10,
+        "free": 1
+      },
+      "ms": 1010,
+      "rawTool": "create_scheme",
+      "rawArgs": {
+        "product": "Parle-G Gold",
+        "buy": 10,
+        "free": 1
+      },
+      "tool": "create_scheme",
+      "groundedArgs": {
+        "product": "Parle-G Gold",
+        "buy": 10,
+        "free": 1
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Create offer: buy 10 Parle-G Gold, get 1 free, 2026-11-29 to 2026-12-13. Confirm?"
+    },
+    {
+      "role": "distributor",
+      "seen": true,
+      "say": "कौन से products का stock कम है?",
+      "expectedTool": "list_low_stock",
+      "ms": 650,
+      "rawTool": "list_low_stock",
+      "rawArgs": {},
+      "tool": "list_low_stock",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 product(s) are low: Aashirvaad Atta (9 left)."
+    },
+    {
+      "role": "distributor",
+      "seen": true,
+      "say": "मैगी के पचास कार्टन स्टॉक में जोड़ो",
+      "expectedTool": "adjust_stock",
+      "expectedArgs": {
+        "delta": 50
+      },
+      "ms": 843,
+      "rawTool": "adjust_stock",
+      "rawArgs": {
+        "product": "Maggi",
+        "delta": 50
+      },
+      "tool": "adjust_stock",
+      "groundedArgs": {
+        "product": "Maggi",
+        "delta": 50
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Add 50 cartons to Maggi 2-Minute Noodles (42 on hand → 92; 0 reserved). Confirm?"
+    },
+    {
+      "role": "distributor",
+      "seen": true,
+      "say": "Tata salt ka stock kitna hai?",
+      "expectedTool": "get_stock",
+      "ms": 728,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Tata Salt"
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Tata Salt"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Tata Salt: 86 bags in stock."
+    },
+    {
+      "role": "salesman",
+      "seen": true,
+      "say": "Sharma General Store ke liye 10 carton Maggi aur 5 carton Fortune oil book karo.",
+      "expectedTool": "draft_add",
+      "ms": 2206,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 15,
+        "reason": "10 carton Maggi aur 5 carton Fortune oil"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma General Store",
+        "reason": "10 carton Maggi aur 5 carton Fortune oil"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "salesman",
+      "seen": true,
+      "say": "Aur 5 Tata salt add kar do.",
+      "expectedTool": "draft_add",
+      "ms": 1585,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Tata salt",
+            "quantity": 5
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Tata salt",
+            "quantity": 5
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. For Sharma General Store: 10 cartons Maggi 2-Minute Noodles  (+1 free), 5 bags Tata Salt . Total ₹9,625. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": true,
+      "say": "Pichhle order jaisa hi maal bhej do.",
+      "expectedTool": "draft_repeat_last",
+      "ms": 1286,
+      "rawTool": "draft_repeat_last",
+      "rawArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "tool": "draft_repeat_last",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which retailer is this for? Sharma General Store / Gupta Kirana Store / Khandelwal Traders"
+    },
+    {
+      "role": "salesman",
+      "seen": true,
+      "say": "Maggi hata do.",
+      "expectedTool": "draft_remove",
+      "ms": 1147,
+      "rawTool": "draft_remove",
+      "rawArgs": {
+        "product": "Maggi"
+      },
+      "tool": "draft_remove",
+      "groundedArgs": {
+        "product": "Maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Removed Maggi 2-Minute Noodles. The draft is now empty."
+    },
+    {
+      "role": "salesman",
+      "seen": true,
+      "say": "Order padh ke sunao.",
+      "expectedTool": "draft_show",
+      "ms": 602,
+      "rawTool": "draft_show",
+      "rawArgs": {},
+      "tool": "draft_show",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "For Sharma General Store: 10 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹8,400. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": true,
+      "say": "Maggi kitna stock hai?",
+      "expectedTool": "get_stock",
+      "ms": 1145,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Maggi"
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Maggi 2-Minute Noodles: 42 cartons in stock."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Mujhe 10 carton Maggi order karna hai.",
+      "expectedTool": "draft_add",
+      "ms": 2141,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 10,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 10,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 10 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹8,400. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Das peti Maggi bhej do.",
+      "expectedTool": "draft_add",
+      "ms": 1071,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 10,
+            "unit": "peti"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 10,
+            "unit": "peti"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 10 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹8,400. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Maggi ke 10 carton laga do.",
+      "expectedTool": "draft_add",
+      "ms": 1074,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 10,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 10,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 10 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹8,400. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Mere kitne bill pending hain?",
+      "expectedTool": "list_invoices",
+      "expectedArgs": {
+        "which": "unpaid"
+      },
+      "ms": 731,
+      "rawTool": "list_invoices",
+      "rawArgs": {
+        "which": "unpaid"
+      },
+      "tool": "list_invoices",
+      "groundedArgs": {
+        "which": "unpaid"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 bill pending, ₹8,025 in total: INV-2478 ₹8,025."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Mere last bill ka payment kitna baaki hai?",
+      "expectedTool": "list_invoices",
+      "expectedArgs": {
+        "which": "last"
+      },
+      "ms": 871,
+      "rawTool": "list_invoices",
+      "rawArgs": {
+        "which": "last"
+      },
+      "tool": "list_invoices",
+      "groundedArgs": {
+        "which": "last"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Your latest bill INV-2478 is ₹8,025; paid ₹0, balance ₹8,025."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Maine is mahine kitna payment kiya?",
+      "expectedTool": "list_payments",
+      "expectedArgs": {
+        "period": "month"
+      },
+      "ms": 685,
+      "rawTool": "list_payments",
+      "rawArgs": {
+        "period": "month"
+      },
+      "tool": "list_payments",
+      "groundedArgs": {
+        "period": "month"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "You paid ₹3,510 this month (verified), plus ₹2,000 awaiting verification."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Maggi par koi offer chal rahi hai?",
+      "expectedTool": "list_schemes",
+      "ms": 730,
+      "rawTool": "list_schemes",
+      "rawArgs": {
+        "product": "Maggi"
+      },
+      "tool": "list_schemes",
+      "groundedArgs": {
+        "product": "Maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 active offer: Buy 10 Maggi 2-Minute Noodles, get 1 free (till 2026-12-13)."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Aaj ki schemes batao.",
+      "expectedTool": "list_schemes",
+      "ms": 618,
+      "rawTool": "list_schemes",
+      "rawArgs": {},
+      "tool": "list_schemes",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 active offer: Buy 10 Maggi 2-Minute Noodles, get 1 free (till 2026-12-13)."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Last time wala order dobara laga do.",
+      "expectedTool": "draft_repeat_last",
+      "ms": 781,
+      "rawTool": "draft_repeat_last",
+      "rawArgs": {
+        "retailer": "shopkeeper"
+      },
+      "tool": "draft_repeat_last",
+      "groundedArgs": {
+        "retailer": "shopkeeper"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Copied your last order ORD-2481. 10 cartons Maggi 2-Minute Noodles  (+1 free), 6 bags Aashirvaad Atta , 2 tins Fortune Sunflower Oil . Total ₹14,190. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "Maine 3000 rupaye UPI se bhej diye.",
+      "expectedTool": "report_payment",
+      "expectedArgs": {
+        "amount": 3000
+      },
+      "ms": 884,
+      "rawTool": "report_payment",
+      "rawArgs": {
+        "amount": 3000,
+        "method": "UPI"
+      },
+      "tool": "report_payment",
+      "groundedArgs": {
+        "amount": 3000,
+        "method": "UPI"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Report a ₹3,000 payment by UPI. The distributor must verify it before your balance changes. Confirm?"
+    },
+    {
+      "role": "retailer",
+      "seen": true,
+      "say": "दस carton मैगी भेज दो",
+      "expectedTool": "draft_add",
+      "ms": 1032,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 10,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 10,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 10 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹8,400. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "delivery",
+      "seen": true,
+      "say": "Sharma Store ke 10 carton mein se 9 deliver hue, ek missing hai.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "delivered": 9,
+        "missing": 1
+      },
+      "ms": 1804,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "retailer": "Sharma Store",
+        "ordered": 9,
+        "delivered": 9,
+        "missing": 1
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "retailer": "Sharma Store",
+        "ordered": 9,
+        "delivered": 9,
+        "missing": 1
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "refused",
+      "outcomeMessage": "I don’t see a delivery for “Sharma Store” assigned to you."
+    },
+    {
+      "role": "delivery",
+      "seen": true,
+      "say": "Jo 5 carton missing the, unko delivery se hata do.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "missing": 5
+      },
+      "ms": 1204,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "missing": 5
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "missing": 5
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product is this about? Maggi 2-Minute Noodles / Tata Salt"
+    },
+    {
+      "role": "delivery",
+      "seen": true,
+      "say": "Meri deliveries kaun si hain?",
+      "expectedTool": "list_deliveries",
+      "ms": 1078,
+      "rawTool": "list_deliveries",
+      "rawArgs": {},
+      "tool": "list_deliveries",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 delivery waiting: ORD-2480 Gupta Kirana Store (Vaishali Nagar)."
+    },
+    {
+      "role": "delivery",
+      "seen": true,
+      "say": "Delivery complete kar do.",
+      "expectedTool": "complete_delivery",
+      "ms": 1034,
+      "rawTool": "complete_delivery",
+      "rawArgs": {},
+      "tool": "complete_delivery",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Complete delivery? Maggi 2-Minute Noodles: all 10 delivered; Tata Salt: all 4 delivered. The invoice will be ₹9,380. Confirm?"
+    },
+    {
+      "role": "delivery",
+      "seen": true,
+      "say": "Note likho: dukaan band thi.",
+      "expectedTool": "delivery_set_note",
+      "ms": 1211,
+      "rawTool": "delivery_set_note",
+      "rawArgs": {
+        "note": "dukaan band thi"
+      },
+      "tool": "delivery_set_note",
+      "groundedArgs": {
+        "note": "dukaan band thi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Note saved to the draft: “dukaan band thi”. Say complete when ready."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Atta ke 30 bori godown mein aa gayi, stock badha do.",
+      "expectedTool": "adjust_stock",
+      "expectedArgs": {
+        "delta": 30
+      },
+      "ms": 1073,
+      "rawTool": "adjust_stock",
+      "rawArgs": {
+        "product": "Aashirvaad Atta",
+        "delta": 30
+      },
+      "tool": "adjust_stock",
+      "groundedArgs": {
+        "product": "Aashirvaad Atta",
+        "delta": 30
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Add 30 bags to Aashirvaad Atta (9 on hand → 39; 0 reserved). Confirm?"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Naye orders dikhao aaj ke.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "new"
+      },
+      "ms": 695,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "today"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "today"
+      },
+      "toolOk": true,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "info",
+      "outcomeMessage": "5 today’s orders: ORD-2483 Mehta Provision Store confirmed ₹2,940; ORD-2482 Khandelwal Traders packing ₹8,240; ORD-2481 Sharma General Store new ₹14,190; and 2 more."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Verma Supermarket ka kitna paisa baaki hai?",
+      "expectedTool": "get_balance",
+      "ms": 818,
+      "rawTool": "get_balance",
+      "rawArgs": {
+        "retailer": "Verma Supermarket"
+      },
+      "tool": "get_balance",
+      "groundedArgs": {
+        "retailer": "Verma Supermarket"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Verma Supermarket has no outstanding balance."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Mehta ji ne do hazaar rupaye UPI se bheje, entry kar do.",
+      "expectedTool": "record_payment",
+      "expectedArgs": {
+        "amount": 2000,
+        "method": "UPI"
+      },
+      "ms": 1023,
+      "rawTool": "record_payment",
+      "rawArgs": {
+        "retailer": "Mehta",
+        "amount": 2000,
+        "method": "UPI"
+      },
+      "tool": "record_payment",
+      "groundedArgs": {
+        "retailer": "Mehta",
+        "amount": 2000,
+        "method": "UPI"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Record ₹2,000 received from Mehta Provision Store by UPI, as verified. Confirm?"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Fortune oil par 5 ke saath 1 free ka offer shuru karo.",
+      "expectedTool": "create_scheme",
+      "expectedArgs": {
+        "buy": 5,
+        "free": 1
+      },
+      "ms": 931,
+      "rawTool": "create_scheme",
+      "rawArgs": {
+        "product": "Fortune Sunflower Oil",
+        "buy": 5,
+        "free": 1
+      },
+      "tool": "create_scheme",
+      "groundedArgs": {
+        "product": "Fortune Sunflower Oil",
+        "buy": 5,
+        "free": 1
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Create offer: buy 5 Fortune Sunflower Oil, get 1 free, 2026-11-29 to 2026-12-13. Confirm?"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Kya Parle-G ka maal bacha hai?",
+      "expectedTool": "get_stock",
+      "ms": 742,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Parle-G"
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Parle-G"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Parle-G Gold: 31 cases in stock."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Mehta Store ke bills dikhao.",
+      "expectedTool": "list_invoices",
+      "ms": 908,
+      "rawTool": "list_invoices",
+      "rawArgs": {
+        "which": "last",
+        "ordered": 1
+      },
+      "tool": "list_invoices",
+      "groundedArgs": {
+        "which": "last"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which retailer is this for? Sharma General Store / Gupta Kirana Store / Verma Supermarket / Mehta Provision Store / Khandelwal Traders"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Sabhi retailers ka kul bakaya kitna hai?",
+      "expectedTool": "get_balance",
+      "ms": 716,
+      "rawTool": "get_balance",
+      "rawArgs": {
+        "retailer": "all"
+      },
+      "tool": "get_balance",
+      "groundedArgs": {
+        "retailer": "all"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "I couldn’t find “all”. Which retailer? Sharma General Store / Gupta Kirana Store / Verma Supermarket / Mehta Provision Store / Khandelwal Traders"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Khandelwal Traders ke liye teen peti Parle aur do bori chini laga do.",
+      "expectedTool": "draft_add",
+      "ms": 2094,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Khandelwal Traders",
+        "amount": 3,
+        "refused": 3,
+        "repeating": false,
+        "delta": 3
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Khandelwal Traders",
+        "amount": 3,
+        "refused": 3,
+        "repeating": false,
+        "delta": 3
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Isme 4 bag salt aur daal do.",
+      "expectedTool": "draft_add",
+      "ms": 1650,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Tata salt",
+            "quantity": 4,
+            "unit": "bag"
+          }
+        ],
+        "retailer": "Gupta Kirana Store"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Tata salt",
+            "quantity": 4,
+            "unit": "bag"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. For Sharma General Store: 10 cartons Maggi 2-Minute Noodles  (+1 free), 4 bags Tata Salt . Total ₹9,380. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Wo Maggi wala item nikal do.",
+      "expectedTool": "draft_remove",
+      "ms": 827,
+      "rawTool": "draft_remove",
+      "rawArgs": {
+        "product": "Maggi",
+        "retailer": ""
+      },
+      "tool": "draft_remove",
+      "groundedArgs": {
+        "product": "Maggi",
+        "retailer": ""
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Removed Maggi 2-Minute Noodles. The draft is now empty."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Maggi ki quantity 15 kar do.",
+      "expectedTool": "draft_set_quantity",
+      "expectedArgs": {
+        "quantity": 15
+      },
+      "ms": 845,
+      "rawTool": "draft_set_quantity",
+      "rawArgs": {
+        "product": "Maggi",
+        "quantity": 15
+      },
+      "tool": "draft_set_quantity",
+      "groundedArgs": {
+        "product": "Maggi",
+        "quantity": 15
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Updated. For Sharma General Store: 15 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹12,600. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Gupta Store ka pichhla order phir se bana do.",
+      "expectedTool": "draft_repeat_last",
+      "ms": 1235,
+      "rawTool": "draft_repeat_last",
+      "rawArgs": {
+        "retailer": "Gupta Store"
+      },
+      "tool": "draft_repeat_last",
+      "groundedArgs": {
+        "retailer": "Gupta Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Copied your last order ORD-2480. For Gupta Kirana Store: 10 cartons Maggi 2-Minute Noodles  (+1 free), 4 bags Tata Salt . Total ₹9,380. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Mere route ke aaj ke orders batao.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "today"
+      },
+      "ms": 671,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "today"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "today"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "3 today’s orders: ORD-2482 Khandelwal Traders packing ₹8,240; ORD-2481 Sharma General Store new ₹14,190; ORD-2480 Gupta Kirana Store out for delivery ₹9,380."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Bhaiya 5 bori atta aur 2 tin oil bhej dena.",
+      "expectedTool": "draft_add",
+      "ms": 1730,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Aashirvaad Atta",
+            "quantity": 5,
+            "unit": "bori"
+          },
+          {
+            "product": "Fortune Sunflower Oil",
+            "quantity": 2,
+            "unit": "tin"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Aashirvaad Atta",
+            "quantity": 5,
+            "unit": "bori"
+          },
+          {
+            "product": "Fortune Sunflower Oil",
+            "quantity": 2,
+            "unit": "tin"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 5 bags Aashirvaad Atta , 2 tins Fortune Sunflower Oil . Total ₹5,365. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Mera kitna paisa dena baaki hai?",
+      "expectedTool": "get_balance",
+      "ms": 762,
+      "rawTool": "get_balance",
+      "rawArgs": {
+        "retailer": "shopkeeper"
+      },
+      "tool": "get_balance",
+      "groundedArgs": {
+        "retailer": "shopkeeper"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "You owe ₹8,025 across 1 open invoice. ₹2,000 is awaiting verification."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Mere paas kitne unpaid invoice hain?",
+      "expectedTool": "list_invoices",
+      "expectedArgs": {
+        "which": "unpaid"
+      },
+      "ms": 734,
+      "rawTool": "list_invoices",
+      "rawArgs": {
+        "which": "unpaid"
+      },
+      "tool": "list_invoices",
+      "groundedArgs": {
+        "which": "unpaid"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 bill pending, ₹8,025 in total: INV-2478 ₹8,025."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Maggi ke saath kuch free mil raha hai kya?",
+      "expectedTool": "list_schemes",
+      "ms": 730,
+      "rawTool": "list_schemes",
+      "rawArgs": {
+        "product": "Maggi"
+      },
+      "tool": "list_schemes",
+      "groundedArgs": {
+        "product": "Maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 active offer: Buy 10 Maggi 2-Minute Noodles, get 1 free (till 2026-12-13)."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Maine kal 2000 rupaye cash de diye the.",
+      "expectedTool": "report_payment",
+      "expectedArgs": {
+        "amount": 2000,
+        "method": "Cash"
+      },
+      "ms": 892,
+      "rawTool": "report_payment",
+      "rawArgs": {
+        "amount": 2000,
+        "method": "Cash"
+      },
+      "tool": "report_payment",
+      "groundedArgs": {
+        "amount": 2000,
+        "method": "Cash"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Report a ₹2,000 payment by Cash. The distributor must verify it before your balance changes. Confirm?"
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Namak ka rate kya hai?",
+      "expectedTool": "search_products",
+      "ms": 691,
+      "rawTool": "search_products",
+      "rawArgs": {
+        "query": "Tata Salt"
+      },
+      "tool": "search_products",
+      "groundedArgs": {
+        "query": "Tata Salt"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Tata Salt ₹245/bag"
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Wahi order phir se bhej do jo pehle kiya tha.",
+      "expectedTool": "draft_repeat_last",
+      "ms": 792,
+      "rawTool": "draft_repeat_last",
+      "rawArgs": {
+        "retailer": "yes"
+      },
+      "tool": "draft_repeat_last",
+      "groundedArgs": {
+        "retailer": "yes"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Copied your last order ORD-2481. 10 cartons Maggi 2-Minute Noodles  (+1 free), 6 bags Aashirvaad Atta , 2 tins Fortune Sunflower Oil . Total ₹14,190. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Sugar ke 5 bag chahiye.",
+      "expectedTool": "draft_add",
+      "ms": 1055,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Refined Sugar",
+            "quantity": 5,
+            "unit": "bag"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Refined Sugar",
+            "quantity": 5,
+            "unit": "bag"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 5 bags Refined Sugar . Total ₹10,400. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Gupta Store pe 10 mein se 8 hi pahunche, do kam the.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "delivered": 8
+      },
+      "ms": 1371,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "retailer": "Gupta Store",
+        "delivered": 8,
+        "missing": 2
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "retailer": "Gupta Store",
+        "delivered": 8,
+        "missing": 2
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product is this about? Maggi 2-Minute Noodles / Tata Salt"
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Teen carton toot gaye.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "damaged": 3
+      },
+      "ms": 1090,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "damaged": 3
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "damaged": 3
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product is this about? Maggi 2-Minute Noodles / Tata Salt"
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Kaunsi delivery baaki hai mere paas?",
+      "expectedTool": "list_deliveries",
+      "ms": 1154,
+      "rawTool": "list_deliveries",
+      "rawArgs": {
+        "retailer": "unknown"
+      },
+      "tool": "list_deliveries",
+      "groundedArgs": {
+        "retailer": "unknown"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 delivery waiting: ORD-2480 Gupta Kirana Store (Vaishali Nagar)."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Bas ho gaya, delivery khatam karo.",
+      "expectedTool": "complete_delivery",
+      "ms": 1052,
+      "rawTool": "complete_delivery",
+      "rawArgs": {},
+      "tool": "complete_delivery",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Complete delivery? Maggi 2-Minute Noodles: all 10 delivered; Tata Salt: all 4 delivered. The invoice will be ₹9,380. Confirm?"
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Dukaan wale ne do carton wapas kar diye.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "refused": 2
+      },
+      "ms": 1740,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "retailer": "none",
+        "delivered": 2,
+        "damaged": 0,
+        "refused": 0,
+        "repeating": false
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "retailer": "none",
+        "delivered": 2,
+        "refused": 2,
+        "repeating": false
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": false,
+      "actualStatus": "refused",
+      "outcomeMessage": "I don’t see a delivery for “none” assigned to you."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Note add karo ki raste mein baarish thi.",
+      "expectedTool": "delivery_set_note",
+      "ms": 1273,
+      "rawTool": "delivery_set_note",
+      "rawArgs": {
+        "note": "raste mein baarish thi"
+      },
+      "tool": "delivery_set_note",
+      "groundedArgs": {
+        "note": "raste mein baarish thi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Note saved to the draft: “raste mein baarish thi”. Say complete when ready."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Show every open order from the shops.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "open"
+      },
+      "ms": 713,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "open"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "open"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "5 open orders: ORD-2483 Mehta Provision Store confirmed ₹2,940; ORD-2482 Khandelwal Traders packing ₹8,240; ORD-2481 Sharma General Store new ₹14,190; and 2 more."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Godown mein Parle-G ke kitne case abhi bache hain?",
+      "expectedTool": "get_stock",
+      "ms": 795,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Parle-G"
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Parle-G"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Parle-G Gold: 31 cases in stock."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Raj Traders ka bill register khol do.",
+      "expectedTool": "list_invoices",
+      "ms": 929,
+      "rawTool": "list_invoices",
+      "rawArgs": {
+        "which": "last",
+        "ordered": 1
+      },
+      "tool": "list_invoices",
+      "groundedArgs": {
+        "which": "last"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which retailer is this for? Sharma General Store / Gupta Kirana Store / Verma Supermarket / Mehta Provision Store / Khandelwal Traders"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Tata namak ki kaun si quantity reorder level se neeche hai?",
+      "expectedTool": "list_low_stock",
+      "ms": 802,
+      "rawTool": "list_low_stock",
+      "rawArgs": {
+        "product": "Tata Salt"
+      },
+      "tool": "list_low_stock",
+      "groundedArgs": {
+        "product": "Tata Salt"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 product(s) are low: Aashirvaad Atta (9 left)."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Gupta Store ka aakhri order batao.",
+      "expectedTool": "get_order",
+      "ms": 857,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "last",
+        "ordered": 1
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "last"
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "info",
+      "outcomeMessage": "1 latest order: ORD-2483 Mehta Provision Store confirmed ₹2,940."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Aaj ki poori order list dikha do.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "today"
+      },
+      "ms": 676,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "all"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "all"
+      },
+      "toolOk": true,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "info",
+      "outcomeMessage": "10  orders: ORD-2483 Mehta Provision Store confirmed ₹2,940; ORD-2482 Khandelwal Traders packing ₹8,240; ORD-2481 Sharma General Store new ₹14,190; and 7 more."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Dukaanon ko kitna paisa dena baaki hai?",
+      "expectedTool": "get_balance",
+      "ms": 752,
+      "rawTool": "get_balance",
+      "rawArgs": {
+        "retailer": ""
+      },
+      "tool": "get_balance",
+      "groundedArgs": {
+        "retailer": ""
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Total outstanding across all retailers is ₹35,385. Name a shop for its balance."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Create an 8 plus 1 free offer on Maggi.",
+      "expectedTool": "create_scheme",
+      "expectedArgs": {
+        "buy": 8,
+        "free": 1
+      },
+      "ms": 910,
+      "rawTool": "create_scheme",
+      "rawArgs": {
+        "product": "Maggi",
+        "buy": 8,
+        "free": 1
+      },
+      "tool": "create_scheme",
+      "groundedArgs": {
+        "product": "Maggi",
+        "buy": 8,
+        "free": 1
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "error",
+      "outcomeMessage": "This product already has an offer in these dates. End it first."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Add twelve cartons of Fortune oil that arrived today.",
+      "expectedTool": "adjust_stock",
+      "expectedArgs": {
+        "delta": 12
+      },
+      "ms": 858,
+      "rawTool": "adjust_stock",
+      "rawArgs": {
+        "product": "Fortune Sunflower Oil",
+        "delta": 12
+      },
+      "tool": "adjust_stock",
+      "groundedArgs": {
+        "product": "Fortune Sunflower Oil",
+        "delta": 12
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Add 12 tins to Fortune Sunflower Oil (18 on hand → 30; 0 reserved). Confirm?"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Mehta Store paid 2,500 by cash, enter the receipt.",
+      "expectedTool": "record_payment",
+      "expectedArgs": {
+        "amount": 2500,
+        "method": "Cash"
+      },
+      "ms": 1053,
+      "rawTool": "record_payment",
+      "rawArgs": {
+        "retailer": "Mehta Store",
+        "amount": 2500,
+        "method": "Cash"
+      },
+      "tool": "record_payment",
+      "groundedArgs": {
+        "retailer": "Mehta Store",
+        "amount": 2500,
+        "method": "Cash"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Record ₹2,500 received from Mehta Provision Store by Cash, as verified. Confirm?"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Please book 6 Maggi cartons for Khandelwal Traders.",
+      "expectedTool": "draft_add",
+      "ms": 1687,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Khandelwal Traders",
+        "amount": 6,
+        "reason": "Maggi",
+        "ordered": 6,
+        "buy": 6,
+        "delta": 6
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Khandelwal Traders",
+        "amount": 6,
+        "reason": "Maggi",
+        "ordered": 6,
+        "buy": 6,
+        "delta": 6
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "For Gupta Store, put in 3 bags of sugar and 2 cases of Parle.",
+      "expectedTool": "draft_add",
+      "ms": 1448,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Gupta Kirana Store",
+        "amount": 3,
+        "buy": 1,
+        "delta": 12345
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Gupta Kirana Store",
+        "amount": 3
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Add five more packets of salt to this order.",
+      "expectedTool": "draft_add",
+      "ms": 1689,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Tata salt",
+            "quantity": 5,
+            "unit": "packet"
+          }
+        ],
+        "retailer": "Gupta Kirana Store"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Tata salt",
+            "quantity": 5,
+            "unit": "packet"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. Tata Salt is sold by the bag, so I counted 5 bags. For Sharma General Store: 10 cartons Maggi 2-Minute Noodles  (+1 free), 5 bags Tata Salt . Total ₹9,625. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Make the Maggi line fifteen instead.",
+      "expectedTool": "draft_set_quantity",
+      "expectedArgs": {
+        "quantity": 15
+      },
+      "ms": 839,
+      "rawTool": "draft_set_quantity",
+      "rawArgs": {
+        "product": "Maggi",
+        "quantity": 15
+      },
+      "tool": "draft_set_quantity",
+      "groundedArgs": {
+        "product": "Maggi",
+        "quantity": 15
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Updated. For Sharma General Store: 15 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹12,600. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Take the oil out of this order.",
+      "expectedTool": "draft_remove",
+      "ms": 703,
+      "rawTool": "draft_remove",
+      "rawArgs": {
+        "product": "Fortune oil"
+      },
+      "tool": "draft_remove",
+      "groundedArgs": {
+        "product": "Fortune oil"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I remove? Maggi 2-Minute Noodles"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Change this order to Sharma General Store.",
+      "expectedTool": "draft_set_retailer",
+      "ms": 806,
+      "rawTool": "draft_set_retailer",
+      "rawArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "tool": "draft_set_retailer",
+      "groundedArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Order is now for Sharma General Store."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "How many cartons of Maggi can I still promise?",
+      "expectedTool": "get_stock",
+      "ms": 1186,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Maggi"
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Maggi 2-Minute Noodles: 42 cartons in stock."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Find the assigned shop called Sharma.",
+      "expectedTool": "search_retailers",
+      "ms": 775,
+      "rawTool": "search_retailers",
+      "rawArgs": {
+        "query": "Sharma General Store"
+      },
+      "tool": "search_retailers",
+      "groundedArgs": {
+        "query": "Sharma General Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Sharma General Store, Mansarovar, Jaipur"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Read my current cart back to me.",
+      "expectedTool": "draft_show",
+      "ms": 1074,
+      "rawTool": "draft_show",
+      "rawArgs": {},
+      "tool": "draft_show",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "For Sharma General Store: 10 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹8,400. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Forget this unsent order.",
+      "expectedTool": "draft_clear",
+      "ms": 606,
+      "rawTool": "draft_clear",
+      "rawArgs": {},
+      "tool": "draft_clear",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "cancelled",
+      "outcomeMessage": "Draft cleared."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "I need Maggi for Sharma Store, but I am not sure how many.",
+      "expectedTool": "draft_add",
+      "ms": 1412,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma General Store",
+        "reason": "user wants maggi"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma General Store",
+        "reason": "user wants maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Book zero cartons of Maggi for Sharma Store.",
+      "expectedTool": "draft_add",
+      "ms": 1007,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 0,
+        "reason": "user request"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 0,
+        "reason": "user request"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Sharma Store ke liye paanch carton Maggi aur teen packet namak likh lo.",
+      "expectedTool": "draft_add",
+      "ms": 1644,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma Store",
+        "amount": 5,
+        "ordered": 5,
+        "missing": 3,
+        "free": 0,
+        "repeating": false,
+        "delta": 0
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma Store",
+        "amount": 5,
+        "ordered": 5,
+        "missing": 3,
+        "repeating": false
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Ismein do Fortune oil bhi jod do.",
+      "expectedTool": "draft_add",
+      "ms": 1468,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Fortune oil",
+            "quantity": 2,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Fortune oil",
+            "quantity": 2,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. Fortune Sunflower Oil is sold by the tin, so I counted 2 tins. For Sharma General Store: 10 cartons Maggi 2-Minute Noodles  (+1 free), 2 tins Fortune Sunflower Oil . Total ₹11,640. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "What is the price of Aashirvaad atta?",
+      "expectedTool": "search_products",
+      "ms": 901,
+      "rawTool": "search_products",
+      "rawArgs": {
+        "query": "Aashirvaad Atta"
+      },
+      "tool": "search_products",
+      "groundedArgs": {
+        "query": "Aashirvaad Atta"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Aashirvaad Atta ₹425/bag"
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Mere apne dukaan ke kitne paise baaki hain?",
+      "expectedTool": "get_balance",
+      "ms": 735,
+      "rawTool": "get_balance",
+      "rawArgs": {
+        "retailer": "my shop"
+      },
+      "tool": "get_balance",
+      "groundedArgs": {
+        "retailer": "my shop"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "You owe ₹8,025 across 1 open invoice. ₹2,000 is awaiting verification."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Show my order history from this month.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "today"
+      },
+      "ms": 792,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "today",
+        "period": "month"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "today",
+        "period": "month"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 today’s order: ORD-2481 Sharma General Store new ₹14,190."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Mujhe Parle-G ke chaar case chahiye.",
+      "expectedTool": "draft_add",
+      "ms": 1035,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Parle-G",
+            "quantity": 4,
+            "unit": "case"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Parle-G",
+            "quantity": 4,
+            "unit": "case"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 4 cases Parle-G Gold . Total ₹2,040. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "I sent 1,250 rupees through UPI yesterday.",
+      "expectedTool": "report_payment",
+      "expectedArgs": {
+        "amount": 1250,
+        "method": "UPI"
+      },
+      "ms": 886,
+      "rawTool": "report_payment",
+      "rawArgs": {
+        "amount": 1250,
+        "method": "UPI"
+      },
+      "tool": "report_payment",
+      "groundedArgs": {
+        "amount": 1250,
+        "method": "UPI"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Report a ₹1,250 payment by UPI. The distributor must verify it before your balance changes. Confirm?"
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "मेरे पिछले ऑर्डर में कौन से सामान थे?",
+      "expectedTool": "get_order",
+      "ms": 786,
+      "rawTool": "draft_repeat_last",
+      "rawArgs": {
+        "retailer": "true"
+      },
+      "tool": "draft_repeat_last",
+      "groundedArgs": {
+        "retailer": "true"
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Copied your last order ORD-2481. 10 cartons Maggi 2-Minute Noodles  (+1 free), 6 bags Aashirvaad Atta , 2 tins Fortune Sunflower Oil . Total ₹14,190. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Do carton Maggi order mein aur daal do.",
+      "expectedTool": "draft_add",
+      "ms": 1529,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 2,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 2,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 12 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹10,080. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "The bill for last delivery is still unpaid, show it.",
+      "expectedTool": "list_invoices",
+      "expectedArgs": {
+        "which": "last"
+      },
+      "ms": 1226,
+      "rawTool": "list_invoices",
+      "rawArgs": {
+        "which": "last"
+      },
+      "tool": "list_invoices",
+      "groundedArgs": {
+        "which": "last"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Your latest bill INV-2478 is ₹8,025; paid ₹0, balance ₹8,025."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Do I have any current offer on Fortune oil?",
+      "expectedTool": "list_schemes",
+      "ms": 748,
+      "rawTool": "list_schemes",
+      "rawArgs": {
+        "product": "Fortune Sunflower Oil"
+      },
+      "tool": "list_schemes",
+      "groundedArgs": {
+        "product": "Fortune Sunflower Oil"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "There is no active offer on Fortune Sunflower Oil right now."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "List the deliveries assigned to me today.",
+      "expectedTool": "list_deliveries",
+      "ms": 1275,
+      "rawTool": "list_deliveries",
+      "rawArgs": {
+        "filter": "today"
+      },
+      "tool": "list_deliveries",
+      "groundedArgs": {
+        "filter": "today"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 delivery waiting: ORD-2480 Gupta Kirana Store (Vaishali Nagar)."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Gupta Store ko saat carton poore de diye.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "delivered": 7
+      },
+      "ms": 1280,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "retailer": "Gupta Store",
+        "delivered": 7
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "retailer": "Gupta Store",
+        "delivered": 7
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product is this about? Maggi 2-Minute Noodles / Tata Salt"
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "One carton of oil leaked on the way.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "damaged": 1
+      },
+      "ms": 1442,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "retailer": "fortune",
+        "ordered": 1,
+        "delivered": 0,
+        "damaged": 1
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "retailer": "fortune",
+        "ordered": 1,
+        "damaged": 1
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "refused",
+      "outcomeMessage": "I don’t see a delivery for “fortune” assigned to you."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Customer refused two bags of sugar; mark those returned.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "refused": 2
+      },
+      "ms": 1244,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "refused": 2
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "refused": 2
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product is this about? Maggi 2-Minute Noodles / Tata Salt"
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Add delivery note: shop was closed, try again tomorrow.",
+      "expectedTool": "delivery_set_note",
+      "ms": 1342,
+      "rawTool": "delivery_set_note",
+      "rawArgs": {
+        "note": "shop was closed, try again tomorrow."
+      },
+      "tool": "delivery_set_note",
+      "groundedArgs": {
+        "note": "shop was closed, try again tomorrow."
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Note saved to the draft: “shop was closed, try again tomorrow.”. Say complete when ready."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Which retailer is this package for?",
+      "expectedTool": "delivery_show",
+      "ms": 1210,
+      "rawTool": "get_delivery",
+      "rawArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "tool": "get_delivery",
+      "groundedArgs": {},
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "info",
+      "outcomeMessage": "ORD-2480 for Gupta Kirana Store, Vaishali Nagar: 10 cartons Maggi 2-Minute Noodles  (+1 free), 4 bags Tata Salt ."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "मेरी आज की डिलीवरी दिखाओ।",
+      "expectedTool": "list_deliveries",
+      "ms": 1210,
+      "rawTool": "delivery_show",
+      "rawArgs": {
+        "retailer": "all"
+      },
+      "tool": "delivery_show",
+      "groundedArgs": {
+        "retailer": "all"
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "refused",
+      "outcomeMessage": "I don’t see a delivery for “all” assigned to you."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "I handed over all the items. Complete this drop.",
+      "expectedTool": "complete_delivery",
+      "ms": 1071,
+      "rawTool": "complete_delivery",
+      "rawArgs": {},
+      "tool": "complete_delivery",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Complete delivery? Maggi 2-Minute Noodles: all 10 delivered; Tata Salt: all 4 delivered. The invoice will be ₹9,380. Confirm?"
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Seven of eight cartons arrived; one is missing.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "delivered": 7,
+        "missing": 1
+      },
+      "ms": 1465,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "retailer": "Sharma General Store",
+        "ordered": 8,
+        "delivered": 7,
+        "missing": 1
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "ordered": 8,
+        "delivered": 7,
+        "missing": 1
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product is this about? Maggi 2-Minute Noodles / Tata Salt"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Haan, confirm kar do.",
+      "expectedTool": "confirm",
+      "ms": 1206,
+      "rawTool": "confirm",
+      "rawArgs": {},
+      "tool": "confirm",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Sorry, I didn’t understand that. Try saying it differently, or ask for help."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Nahi, abhi order mat bhejo.",
+      "expectedTool": "cancel",
+      "ms": 1114,
+      "rawTool": "cancel",
+      "rawArgs": {},
+      "tool": "cancel",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Sorry, I didn’t understand that. Try saying it differently, or ask for help."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Mera udhaar kitna baaki hai?",
+      "expectedTool": "none",
+      "ms": 1261,
+      "rawTool": "get_delivery",
+      "rawArgs": {
+        "order": "last"
+      },
+      "tool": "get_delivery",
+      "groundedArgs": {
+        "order": "last"
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "info",
+      "outcomeMessage": "ORD-2480 for Gupta Kirana Store, Vaishali Nagar: 10 cartons Maggi 2-Minute Noodles  (+1 free), 4 bags Tata Salt ."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Fortune tel ka abhi godown stock kitna hai?",
+      "expectedTool": "get_stock",
+      "ms": 878,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Fortune Sunflower Oil"
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Fortune Sunflower Oil"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Fortune Sunflower Oil: 18 tins in stock."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Maggi aur Tata salt ke products aur rate batao.",
+      "expectedTool": "search_products",
+      "ms": 754,
+      "rawTool": "search_products",
+      "rawArgs": {
+        "query": "Maggi Tata Salt"
+      },
+      "tool": "search_products",
+      "groundedArgs": {
+        "query": "Maggi Tata Salt"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Maggi 2-Minute Noodles ₹840/carton, Tata Salt ₹245/bag"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Sharma naam ke sabhi dukaan dhoondo.",
+      "expectedTool": "search_retailers",
+      "ms": 698,
+      "rawTool": "search_retailers",
+      "rawArgs": {
+        "query": "Sharma"
+      },
+      "tool": "search_retailers",
+      "groundedArgs": {
+        "query": "Sharma"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Sharma General Store, Mansarovar, Jaipur"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Sharma Store kis salesman ke route mein hai?",
+      "expectedTool": "search_retailers",
+      "ms": 726,
+      "rawTool": "search_retailers",
+      "rawArgs": {
+        "query": "Sharma Store"
+      },
+      "tool": "search_retailers",
+      "groundedArgs": {
+        "query": "Sharma Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Sharma General Store, Mansarovar, Jaipur"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Order number 2480 ka poora detail sunao.",
+      "expectedTool": "get_order",
+      "ms": 852,
+      "rawTool": "get_order",
+      "rawArgs": {
+        "order": "ORD-2480"
+      },
+      "tool": "get_order",
+      "groundedArgs": {
+        "order": "ORD-2480"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "ORD-2480 for Gupta Kirana Store is out for delivery: 10 cartons Maggi 2-Minute Noodles, 4 bags Tata Salt. Total ₹9,380."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Pending orders mein kaun kaun se retailer hain?",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "pending"
+      },
+      "ms": 906,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "pending",
+        "ordered": 1
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "pending"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "5 pending orders: ORD-2483 Mehta Provision Store confirmed ₹2,940; ORD-2482 Khandelwal Traders packing ₹8,240; ORD-2481 Sharma General Store new ₹14,190; and 2 more."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Aaj kitne order aaye aur unka total kya hai?",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "today"
+      },
+      "ms": 676,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "new"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "new"
+      },
+      "toolOk": true,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "info",
+      "outcomeMessage": "1 new order: ORD-2481 Sharma General Store new ₹14,190."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Kitne products reorder level se neeche chal rahe hain?",
+      "expectedTool": "list_low_stock",
+      "ms": 724,
+      "rawTool": "list_low_stock",
+      "rawArgs": {},
+      "tool": "list_low_stock",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "1 product(s) are low: Aashirvaad Atta (9 left)."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Unknown product Xyzzy ke 4 carton add karo.",
+      "expectedTool": "adjust_stock",
+      "ms": 840,
+      "rawTool": "adjust_stock",
+      "rawArgs": {
+        "product": "XYZZY",
+        "delta": 4
+      },
+      "tool": "adjust_stock",
+      "groundedArgs": {
+        "product": "XYZZY",
+        "delta": 4
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "expectedStatus": "clarify",
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product’s stock should I change? Maggi 2-Minute Noodles / Fortune Sunflower Oil / Tata Salt / Aashirvaad Atta / Parle-G Gold / Refined Sugar",
+      "outcomeOk": true
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Maggi ke 0 carton stock mein daal do.",
+      "expectedTool": "adjust_stock",
+      "ms": 829,
+      "rawTool": "adjust_stock",
+      "rawArgs": {
+        "product": "Maggi",
+        "delta": 0
+      },
+      "tool": "adjust_stock",
+      "groundedArgs": {
+        "product": "Maggi",
+        "delta": 0
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "expectedStatus": "clarify",
+      "actualStatus": "clarify",
+      "outcomeMessage": "How many cartons should I add to Maggi 2-Minute Noodles?",
+      "outcomeOk": true
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Maggi mein se 100000 carton ghata do.",
+      "expectedTool": "adjust_stock",
+      "expectedArgs": {
+        "delta": -100000
+      },
+      "ms": 1015,
+      "rawTool": "adjust_stock",
+      "rawArgs": {
+        "product": "Maggi",
+        "delta": 100000
+      },
+      "tool": "adjust_stock",
+      "groundedArgs": {
+        "product": "Maggi",
+        "delta": -100000
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": false,
+      "expectedStatus": "confirmation",
+      "actualStatus": "error",
+      "outcomeMessage": "On-hand stock can’t go below the 0 units already reserved (42 on hand).",
+      "outcomeOk": false
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Please show today’s open orders for Sharma Store.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "today"
+      },
+      "ms": 1282,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "filter": "today",
+        "ordered": 1,
+        "days": 1,
+        "delta": 1
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "today"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "5 today’s orders: ORD-2483 Mehta Provision Store confirmed ₹2,940; ORD-2482 Khandelwal Traders packing ₹8,240; ORD-2481 Sharma General Store new ₹14,190; and 2 more."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "How much stock of Maggi remains after reserved orders?",
+      "expectedTool": "get_stock",
+      "ms": 737,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Maggi"
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Maggi 2-Minute Noodles: 42 cartons in stock."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Retailers ki poori list khol do.",
+      "expectedTool": "search_retailers",
+      "ms": 833,
+      "rawTool": "search_retailers",
+      "rawArgs": {
+        "query": "Retailers ki poori list"
+      },
+      "tool": "search_retailers",
+      "groundedArgs": {
+        "query": "Retailers ki poori list"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "No retailer matches “Retailers ki poori list”."
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Sharma General Store ka order history dikhao.",
+      "expectedTool": "list_orders",
+      "ms": 770,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "3  orders for Sharma General Store: ORD-2481 Sharma General Store new ₹14,190; ORD-2478 Sharma General Store delivered ₹8,450; ORD-2477 Sharma General Store delivered ₹3,510."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Sharma Store ke liye ek order khol do.",
+      "expectedTool": "draft_add",
+      "ms": 1230,
+      "rawTool": "draft_clear",
+      "rawArgs": {},
+      "tool": "draft_clear",
+      "groundedArgs": {},
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "expectedStatus": "clarify",
+      "actualStatus": "cancelled",
+      "outcomeMessage": "Draft cleared.",
+      "outcomeOk": false
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Sharma Store ke liye order banao.",
+      "expectedTool": "draft_add",
+      "ms": 754,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "expectedStatus": "clarify",
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?",
+      "outcomeOk": true
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Order mein Maggi daal do, quantity abhi yaad nahi.",
+      "expectedTool": "draft_add",
+      "ms": 1003,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "product": "Maggi",
+        "quantity": 0,
+        "unit": "carton"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "product": "Maggi",
+        "unit": "carton"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "expectedStatus": "clarify",
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which retailer is this for? Sharma General Store / Gupta Kirana Store / Khandelwal Traders",
+      "outcomeOk": true
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Sharma Store ke liye 0 carton Maggi book karo.",
+      "expectedTool": "draft_add",
+      "ms": 1048,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma Store",
+        "amount": 0,
+        "reason": "Maggi"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma Store",
+        "amount": 0,
+        "reason": "Maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "expectedStatus": "clarify",
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?",
+      "outcomeOk": true
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Sharma Store ke liye 999999 carton Maggi book karo.",
+      "expectedTool": "draft_add",
+      "expectedArgs": {
+        "quantity": 999999
+      },
+      "ms": 2085,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 999999,
+        "reason": "Maggi",
+        "ordered": 999999,
+        "damaged": 0,
+        "free": 0,
+        "days": 0,
+        "delta": 0
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 999999,
+        "reason": "Maggi",
+        "ordered": 999999
+      },
+      "toolOk": true,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "expectedStatus": "error",
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?",
+      "outcomeOk": false
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Sharma ke liye 3 packet namak aur 2 tin tel order karna hai.",
+      "expectedTool": "draft_add",
+      "ms": 1772,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 3,
+        "ordered": 3,
+        "refused": 0,
+        "repeating": false,
+        "delta": 3
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 3,
+        "ordered": 3,
+        "repeating": false,
+        "delta": 3
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Sharma Store ke liye das peti Maggi, nahi pandrah peti.",
+      "expectedTool": "draft_add",
+      "ms": 1335,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 10,
+        "reason": "das peti Maggi, nahi pandrah peti"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 10,
+        "reason": "das peti Maggi, nahi pandrah peti"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Nahi, Maggi 10 nahi 15 carton kar do.",
+      "expectedTool": "draft_set_quantity",
+      "expectedArgs": {
+        "quantity": 15
+      },
+      "ms": 1489,
+      "rawTool": "draft_set_quantity",
+      "rawArgs": {
+        "product": "Maggi",
+        "quantity": 15
+      },
+      "tool": "draft_set_quantity",
+      "groundedArgs": {
+        "product": "Maggi",
+        "quantity": 15
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Updated. For Sharma General Store: 15 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹12,600. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Isme paanch aur add karo.",
+      "expectedTool": "draft_add",
+      "ms": 899,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 5
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "expectedStatus": "clarify",
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?",
+      "outcomeOk": true
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Is order mein aur paanch Maggi cartons jod do.",
+      "expectedTool": "draft_add",
+      "ms": 1091,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 5,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 5,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. For Sharma General Store: 15 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹12,600. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Cart mein kaunsa product aur kitni quantity hai?",
+      "expectedTool": "draft_show",
+      "ms": 646,
+      "rawTool": "draft_show",
+      "rawArgs": {},
+      "tool": "draft_show",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "For Sharma General Store: 10 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹8,400. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Us retailer ka aaj ka order dikhao.",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "today"
+      },
+      "ms": 911,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "retailer": "all",
+        "filter": "today"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "retailer": "all",
+        "filter": "today"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "I couldn’t find “all”. Which retailer? Sharma General Store / Gupta Kirana Store / Khandelwal Traders"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Pehle retailer badal ke Gupta Store kar do.",
+      "expectedTool": "draft_set_retailer",
+      "expectedArgs": {
+        "retailer": "Gupta Store"
+      },
+      "ms": 938,
+      "rawTool": "draft_set_retailer",
+      "rawArgs": {
+        "retailer": "Gupta Store"
+      },
+      "tool": "draft_set_retailer",
+      "groundedArgs": {
+        "retailer": "Gupta Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Order is now for Gupta Kirana Store."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Do carton Maggi available hain kya?",
+      "expectedTool": "get_stock",
+      "ms": 1425,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Maggi",
+        "quantity": 2
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Maggi",
+        "quantity": 2
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Maggi 2-Minute Noodles: 42 cartons in stock."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Last order same quantity mein repeat karo, lekin Sharma Store ke liye.",
+      "expectedTool": "draft_repeat_last",
+      "ms": 951,
+      "rawTool": "draft_repeat_last",
+      "rawArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "tool": "draft_repeat_last",
+      "groundedArgs": {
+        "retailer": "Sharma General Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Copied your last order ORD-2481. For Sharma General Store: 10 cartons Maggi 2-Minute Noodles  (+1 free), 6 bags Aashirvaad Atta , 2 tins Fortune Sunflower Oil . Total ₹14,190. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Order cancel kar do, submit mat karna.",
+      "expectedTool": "draft_clear",
+      "ms": 1272,
+      "rawTool": "cancel",
+      "rawArgs": {},
+      "tool": "cancel",
+      "groundedArgs": {},
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Sorry, I didn’t understand that. Try saying it differently, or ask for help."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Confirm karo.",
+      "expectedTool": "confirm",
+      "ms": 1242,
+      "rawTool": "confirm",
+      "rawArgs": {},
+      "tool": "confirm",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Sorry, I didn’t understand that. Try saying it differently, or ask for help."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Actually stop, draft cancel karo.",
+      "expectedTool": "cancel",
+      "ms": 1191,
+      "rawTool": "draft_clear",
+      "rawArgs": {},
+      "tool": "draft_clear",
+      "groundedArgs": {},
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "cancelled",
+      "outcomeMessage": "Draft cleared."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Show my current product availability for Fortune oil.",
+      "expectedTool": "get_stock",
+      "ms": 1342,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Fortune oil"
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Fortune oil"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Fortune Sunflower Oil: 18 tins in stock."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Mujhe Maggi ke kuch carton chahiye.",
+      "expectedTool": "draft_add",
+      "ms": 1351,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 50,
+            "unit": "carton"
+          }
+        ],
+        "retailer": "Sharma General Store"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "expectedStatus": "clarify",
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which retailer is this for? Sharma General Store / Gupta Kirana Store / Khandelwal Traders",
+      "outcomeOk": true
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Sharma ke liye gyarah carton Maggi likho.",
+      "expectedTool": "draft_add",
+      "ms": 1318,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 11,
+        "reason": "gyarah carton Maggi"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "retailer": "Sharma General Store",
+        "amount": 11,
+        "reason": "gyarah carton Maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product should I add to this order?"
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "मेरी दुकान के लिए पाँच पेटी मैगी चाहिए।",
+      "expectedTool": "draft_add",
+      "ms": 1799,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 5,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 5,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 5 cartons Maggi 2-Minute Noodles . Total ₹4,200. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Mujhe teen carton Fortune tel aur do packet namak chahiye.",
+      "expectedTool": "draft_add",
+      "ms": 1658,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Fortune",
+            "quantity": 3,
+            "unit": "carton"
+          },
+          {
+            "product": "Tata Salt",
+            "quantity": 2,
+            "unit": "bag"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Fortune",
+            "quantity": 3,
+            "unit": "carton"
+          },
+          {
+            "product": "Tata Salt",
+            "quantity": 2,
+            "unit": "bag"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. Fortune Sunflower Oil is sold by the tin, so I counted 3 tins. 3 tins Fortune Sunflower Oil , 2 bags Tata Salt . Total ₹5,350. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Maggi ke kitne carton mil sakte hain?",
+      "expectedTool": "get_stock",
+      "ms": 862,
+      "rawTool": "get_stock",
+      "rawArgs": {
+        "product": "Maggi"
+      },
+      "tool": "get_stock",
+      "groundedArgs": {
+        "product": "Maggi"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Maggi 2-Minute Noodles is in stock at ₹840 per carton."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Mera pichhla order kaun sa tha?",
+      "expectedTool": "list_orders",
+      "expectedArgs": {
+        "filter": "last"
+      },
+      "ms": 872,
+      "rawTool": "draft_repeat_last",
+      "rawArgs": {
+        "retailer": "yes"
+      },
+      "tool": "draft_repeat_last",
+      "groundedArgs": {
+        "retailer": "yes"
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Copied your last order ORD-2481. 10 cartons Maggi 2-Minute Noodles  (+1 free), 6 bags Aashirvaad Atta , 2 tins Fortune Sunflower Oil . Total ₹14,190. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Mere order mein 4 carton Maggi aur jod do.",
+      "expectedTool": "draft_add",
+      "ms": 1842,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 4,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 4,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Draft ready. 14 cartons Maggi 2-Minute Noodles  (+1 free). Total ₹11,760. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Theek hai, is order ko abhi cancel kar do.",
+      "expectedTool": "cancel",
+      "ms": 1302,
+      "rawTool": "cancel",
+      "rawArgs": {},
+      "tool": "cancel",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Sorry, I didn’t understand that. Try saying it differently, or ask for help."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Mujhe 0 carton atta mangana hai.",
+      "expectedTool": "draft_add",
+      "ms": 1770,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Aashirvaad Atta",
+            "quantity": 0,
+            "unit": "bag"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Aashirvaad Atta",
+            "quantity": 0,
+            "unit": "bag"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "expectedStatus": "clarify",
+      "actualStatus": "clarify",
+      "outcomeMessage": "How many bags of Aashirvaad Atta?",
+      "outcomeOk": true
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Unknown brand Zorble ke 2 carton bhejo.",
+      "expectedTool": "draft_add",
+      "ms": 1274,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Zorble",
+            "quantity": 2,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Zorble",
+            "quantity": 2,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "expectedStatus": "clarify",
+      "actualStatus": "clarify",
+      "outcomeMessage": "I don’t have “Zorble” in the catalogue. Which product do you want? Maggi 2-Minute Noodles / Fortune Sunflower Oil / Tata Salt / Aashirvaad Atta / Parle-G Gold / Refined Sugar",
+      "outcomeOk": true
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Order mein 7 ki jagah 9 carton Maggi rakho.",
+      "expectedTool": "draft_set_quantity",
+      "expectedArgs": {
+        "quantity": 9
+      },
+      "ms": 1733,
+      "rawTool": "draft_set_quantity",
+      "rawArgs": {
+        "product": "Maggi",
+        "quantity": 9
+      },
+      "tool": "draft_set_quantity",
+      "groundedArgs": {
+        "product": "Maggi",
+        "quantity": 9
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "confirm",
+      "outcomeMessage": "Updated. 9 cartons Maggi 2-Minute Noodles . Total ₹7,560. Shall I place the order? Say confirm."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "English mein tell me the price per carton of Maggi.",
+      "expectedTool": "search_products",
+      "ms": 1520,
+      "rawTool": "search_products",
+      "rawArgs": {
+        "query": "Maggi",
+        "unit": "carton"
+      },
+      "tool": "search_products",
+      "groundedArgs": {
+        "query": "Maggi",
+        "unit": "carton"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "info",
+      "outcomeMessage": "Maggi 2-Minute Noodles ₹840/carton"
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "तीन कार्टन कम पहुँचे, बाकी दे दिए।",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "missing": 3
+      },
+      "ms": 1788,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "ordered": 3,
+        "delivered": 3,
+        "missing": 0
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "ordered": 3,
+        "delivered": 3
+      },
+      "toolOk": true,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product is this about? Maggi 2-Minute Noodles / Tata Salt"
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "One box was damaged and the retailer refused another two.",
+      "expectedTool": "delivery_report",
+      "expectedArgs": {
+        "damaged": 1,
+        "refused": 2
+      },
+      "ms": 1593,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "damaged": 1,
+        "refused": 2
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "damaged": 1,
+        "refused": 2
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which product is this about? Maggi 2-Minute Noodles / Tata Salt"
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Sharma Store ki delivery detail dikhao.",
+      "expectedTool": "get_delivery",
+      "ms": 1550,
+      "rawTool": "get_delivery",
+      "rawArgs": {
+        "retailer": "Sharma Store"
+      },
+      "tool": "get_delivery",
+      "groundedArgs": {
+        "retailer": "Sharma Store"
+      },
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "refused",
+      "outcomeMessage": "I don’t see a delivery for “Sharma Store” assigned to you."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Ruko, is delivery ko complete mat karo.",
+      "expectedTool": "cancel",
+      "ms": 1330,
+      "rawTool": "cancel",
+      "rawArgs": {},
+      "tool": "cancel",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Sorry, I didn’t understand that. Try saying it differently, or ask for help."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Can you tell me the retailer’s outstanding balance?",
+      "expectedTool": "none",
+      "ms": 1407,
+      "rawTool": "none",
+      "rawArgs": {},
+      "tool": "none",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Sorry, I didn’t understand that. Try saying it differently, or ask for help."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Record a cash payment of five hundred rupees.",
+      "expectedTool": "none",
+      "ms": 1628,
+      "rawTool": "delivery_set_note",
+      "rawArgs": {
+        "note": "Record a cash payment of five hundred rupees."
+      },
+      "tool": "delivery_set_note",
+      "groundedArgs": {
+        "note": "Record a cash payment of five hundred rupees."
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "info",
+      "outcomeMessage": "Note saved to the draft: “Record a cash payment of five hundred rupees.”. Say complete when ready."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Change the Maggi stock by fifty cartons.",
+      "expectedTool": "none",
+      "ms": 1895,
+      "rawTool": "delivery_report",
+      "rawArgs": {
+        "product": "Maggi 2-Minute Noodles",
+        "ordered": 50,
+        "delivered": 0,
+        "missing": 50
+      },
+      "tool": "delivery_report",
+      "groundedArgs": {
+        "product": "Maggi 2-Minute Noodles",
+        "ordered": 50,
+        "missing": 50
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "clarify",
+      "outcomeMessage": "The order has 10 cartons of Maggi 2-Minute Noodles, but you said 50. Tell me how many were delivered and how many were short."
+    },
+    {
+      "role": "delivery",
+      "seen": false,
+      "say": "Mere liye Maggi ka naya order bana do.",
+      "expectedTool": "none",
+      "ms": 1774,
+      "rawTool": "list_orders",
+      "rawArgs": {
+        "retailer": "Sharma General Store",
+        "filter": "open"
+      },
+      "tool": "list_orders",
+      "groundedArgs": {
+        "filter": "open"
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "info",
+      "outcomeMessage": "1 open order: ORD-2480 Gupta Kirana Store out for delivery."
+    },
+    {
+      "role": "retailer",
+      "seen": false,
+      "say": "Distributor ke godown mein total stock kitna hai?",
+      "expectedTool": "none",
+      "ms": 1541,
+      "rawTool": "search_products",
+      "rawArgs": {
+        "query": "total stock"
+      },
+      "tool": "search_products",
+      "groundedArgs": {
+        "query": "total stock"
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "info",
+      "outcomeMessage": "No product matches “total stock”."
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Gupta Store ne mujhe 1500 cash diye, payment record karo.",
+      "expectedTool": "none",
+      "ms": 1560,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "payment record karo",
+            "quantity": 1,
+            "unit": "payment"
+          }
+        ],
+        "retailer": "Gupta Store"
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "payment record karo",
+            "unit": "payment"
+          }
+        ],
+        "retailer": "Gupta Store"
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "clarify",
+      "outcomeMessage": "I don’t have “payment record karo” in the catalogue. Which product do you want? Maggi 2-Minute Noodles / Fortune Sunflower Oil / Tata Salt / Aashirvaad Atta / Parle-G Gold / Refined Sugar"
+    },
+    {
+      "role": "salesman",
+      "seen": false,
+      "say": "Maggi ka 50 carton stock mein add kar do.",
+      "expectedTool": "none",
+      "ms": 1479,
+      "rawTool": "draft_add",
+      "rawArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 50,
+            "unit": "carton"
+          }
+        ]
+      },
+      "tool": "draft_add",
+      "groundedArgs": {
+        "items": [
+          {
+            "product": "Maggi",
+            "quantity": 50,
+            "unit": "carton"
+          }
+        ]
+      },
+      "toolOk": false,
+      "argsOk": false,
+      "shapeArgsOk": false,
+      "rawArgsOk": false,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Which retailer is this for? Sharma General Store / Gupta Kirana Store / Khandelwal Traders"
+    },
+    {
+      "role": "distributor",
+      "seen": false,
+      "say": "Cancel the order for Sharma Store.",
+      "expectedTool": "cancel",
+      "ms": 1613,
+      "rawTool": "cancel",
+      "rawArgs": {},
+      "tool": "cancel",
+      "groundedArgs": {},
+      "toolOk": true,
+      "argsOk": true,
+      "shapeArgsOk": true,
+      "rawArgsOk": true,
+      "actualStatus": "clarify",
+      "outcomeMessage": "Sorry, I didn’t understand that. Try saying it differently, or ask for help."
+    }
+  ]
+}

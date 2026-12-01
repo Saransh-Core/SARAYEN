@@ -1,0 +1,605 @@
+{
+  "summary": {
+    "model": "qwen3:4b",
+    "heldOut": {
+      "n": 28,
+      "tool": 1,
+      "argsGrounded": 0.9285714285714286,
+      "argsRaw": 0.9285714285714286
+    },
+    "seenInPrompt": {
+      "n": 30,
+      "tool": 1,
+      "argsGrounded": 1,
+      "argsRaw": 1
+    },
+    "medianMs": 1230,
+    "p90Ms": 1910,
+    "heldOutFailures": [
+      "Mehta ji ne do hazaar rupaye UPI se bheje, entry kar do.  →  record_payment",
+      "Dukaan wale ne do carton wapas kar diye.  →  delivery_report"
+    ]
+  },
+  "rows": [
+    {
+      "seen": true,
+      "say": "Maggi ke 50 carton stock mein add karo.",
+      "ms": 4396,
+      "rawTool": "adjust_stock",
+      "tool": "adjust_stock",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Aaj kitne naye orders aaye hain?",
+      "ms": 1096,
+      "rawTool": "list_orders",
+      "tool": "list_orders",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Sharma General Store ka total udhaar batao.",
+      "ms": 1156,
+      "rawTool": "get_balance",
+      "tool": "get_balance",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Gupta Store ne 5,000 rupaye diye hain, payment record karo.",
+      "ms": 1382,
+      "rawTool": "record_payment",
+      "tool": "record_payment",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Buy 10 Get 1 Free ki scheme banao Parle par.",
+      "ms": 1428,
+      "rawTool": "create_scheme",
+      "tool": "create_scheme",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "कौन से products का stock कम है?",
+      "ms": 878,
+      "rawTool": "list_low_stock",
+      "tool": "list_low_stock",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "मैगी के पचास कार्टन स्टॉक में जोड़ो",
+      "ms": 1278,
+      "rawTool": "adjust_stock",
+      "tool": "adjust_stock",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Tata salt ka stock kitna hai?",
+      "ms": 1230,
+      "rawTool": "get_stock",
+      "tool": "get_stock",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Sharma General Store ke liye 10 carton Maggi aur 5 carton Fortune oil book karo.",
+      "ms": 2937,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Aur 5 Tata salt add kar do.",
+      "ms": 1859,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Pichhle order jaisa hi maal bhej do.",
+      "ms": 1205,
+      "rawTool": "draft_repeat_last",
+      "tool": "draft_repeat_last",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Maggi hata do.",
+      "ms": 1417,
+      "rawTool": "draft_remove",
+      "tool": "draft_remove",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Order padh ke sunao.",
+      "ms": 852,
+      "rawTool": "draft_show",
+      "tool": "draft_show",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Maggi kitna stock hai?",
+      "ms": 1409,
+      "rawTool": "get_stock",
+      "tool": "get_stock",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Mujhe 10 carton Maggi order karna hai.",
+      "ms": 3074,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Das peti Maggi bhej do.",
+      "ms": 1695,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Maggi ke 10 carton laga do.",
+      "ms": 1697,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Mere kitne bill pending hain?",
+      "ms": 1107,
+      "rawTool": "list_invoices",
+      "tool": "list_invoices",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Mere last bill ka payment kitna baaki hai?",
+      "ms": 1084,
+      "rawTool": "list_invoices",
+      "tool": "list_invoices",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Maine is mahine kitna payment kiya?",
+      "ms": 1055,
+      "rawTool": "list_payments",
+      "tool": "list_payments",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Maggi par koi offer chal rahi hai?",
+      "ms": 1107,
+      "rawTool": "list_schemes",
+      "tool": "list_schemes",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Aaj ki schemes batao.",
+      "ms": 1050,
+      "rawTool": "list_schemes",
+      "tool": "list_schemes",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Last time wala order dobara laga do.",
+      "ms": 876,
+      "rawTool": "draft_repeat_last",
+      "tool": "draft_repeat_last",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Maine 3000 rupaye UPI se bhej diye.",
+      "ms": 1295,
+      "rawTool": "report_payment",
+      "tool": "report_payment",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "दस carton मैगी भेज दो",
+      "ms": 1713,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Sharma Store ke 10 carton mein se 9 deliver hue, ek missing hai.",
+      "ms": 2734,
+      "rawTool": "delivery_report",
+      "tool": "delivery_report",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Jo 5 carton missing the, unko delivery se hata do.",
+      "ms": 1371,
+      "rawTool": "delivery_report",
+      "tool": "delivery_report",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Meri deliveries kaun si hain?",
+      "ms": 1193,
+      "rawTool": "list_deliveries",
+      "tool": "list_deliveries",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Delivery complete kar do.",
+      "ms": 868,
+      "rawTool": "complete_delivery",
+      "tool": "complete_delivery",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": true,
+      "say": "Note likho: dukaan band thi.",
+      "ms": 1159,
+      "rawTool": "delivery_set_note",
+      "tool": "delivery_set_note",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Atta ke 30 bori godown mein aa gayi, stock badha do.",
+      "ms": 1315,
+      "rawTool": "adjust_stock",
+      "tool": "adjust_stock",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Naye orders dikhao aaj ke.",
+      "ms": 1082,
+      "rawTool": "list_orders",
+      "tool": "list_orders",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Verma Supermarket ka kitna paisa baaki hai?",
+      "ms": 1211,
+      "rawTool": "get_balance",
+      "tool": "get_balance",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Mehta ji ne do hazaar rupaye UPI se bheje, entry kar do.",
+      "ms": 1394,
+      "rawTool": "record_payment",
+      "tool": "record_payment",
+      "toolOk": true,
+      "argsOk": false,
+      "rawArgsOk": false
+    },
+    {
+      "seen": false,
+      "say": "Fortune oil par 5 ke saath 1 free ka offer shuru karo.",
+      "ms": 1440,
+      "rawTool": "create_scheme",
+      "tool": "create_scheme",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Kya Parle-G ka maal bacha hai?",
+      "ms": 1156,
+      "rawTool": "get_stock",
+      "tool": "get_stock",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Mehta Store ke bills dikhao.",
+      "ms": 1096,
+      "rawTool": "list_invoices",
+      "tool": "list_invoices",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Sabhi retailers ka kul bakaya kitna hai?",
+      "ms": 1102,
+      "rawTool": "get_balance",
+      "tool": "get_balance",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Khandelwal Traders ke liye teen peti Parle aur do bori chini laga do.",
+      "ms": 1327,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Isme 4 bag salt aur daal do.",
+      "ms": 1910,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Wo Maggi wala item nikal do.",
+      "ms": 1129,
+      "rawTool": "draft_remove",
+      "tool": "draft_remove",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Maggi ki quantity 15 kar do.",
+      "ms": 1321,
+      "rawTool": "draft_set_quantity",
+      "tool": "draft_set_quantity",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Gupta Store ka pichhla order phir se bana do.",
+      "ms": 1254,
+      "rawTool": "draft_repeat_last",
+      "tool": "draft_repeat_last",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Mere route ke aaj ke orders batao.",
+      "ms": 1091,
+      "rawTool": "list_orders",
+      "tool": "list_orders",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Bhaiya 5 bori atta aur 2 tin oil bhej dena.",
+      "ms": 2551,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Mera kitna paisa dena baaki hai?",
+      "ms": 887,
+      "rawTool": "get_balance",
+      "tool": "get_balance",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Mere paas kitne unpaid invoice hain?",
+      "ms": 1146,
+      "rawTool": "list_invoices",
+      "tool": "list_invoices",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Maggi ke saath kuch free mil raha hai kya?",
+      "ms": 1152,
+      "rawTool": "list_schemes",
+      "tool": "list_schemes",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Maine kal 2000 rupaye cash de diye the.",
+      "ms": 1338,
+      "rawTool": "report_payment",
+      "tool": "report_payment",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Namak ka rate kya hai?",
+      "ms": 1140,
+      "rawTool": "search_products",
+      "tool": "search_products",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Wahi order phir se bhej do jo pehle kiya tha.",
+      "ms": 910,
+      "rawTool": "draft_repeat_last",
+      "tool": "draft_repeat_last",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Sugar ke 5 bag chahiye.",
+      "ms": 1692,
+      "rawTool": "draft_add",
+      "tool": "draft_add",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Gupta Store pe 10 mein se 8 hi pahunche, do kam the.",
+      "ms": 1729,
+      "rawTool": "delivery_report",
+      "tool": "delivery_report",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Teen carton toot gaye.",
+      "ms": 1119,
+      "rawTool": "delivery_report",
+      "tool": "delivery_report",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Kaunsi delivery baaki hai mere paas?",
+      "ms": 1000,
+      "rawTool": "list_deliveries",
+      "tool": "list_deliveries",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Bas ho gaya, delivery khatam karo.",
+      "ms": 870,
+      "rawTool": "complete_delivery",
+      "tool": "complete_delivery",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    },
+    {
+      "seen": false,
+      "say": "Dukaan wale ne do carton wapas kar diye.",
+      "ms": 1568,
+      "rawTool": "delivery_report",
+      "tool": "delivery_report",
+      "toolOk": true,
+      "argsOk": false,
+      "rawArgsOk": false
+    },
+    {
+      "seen": false,
+      "say": "Note add karo ki raste mein baarish thi.",
+      "ms": 1260,
+      "rawTool": "delivery_set_note",
+      "tool": "delivery_set_note",
+      "toolOk": true,
+      "argsOk": true,
+      "rawArgsOk": true
+    }
+  ]
+}

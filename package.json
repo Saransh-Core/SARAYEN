@@ -1,0 +1,39 @@
+{
+  "name": "voice-distribution-os",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:postgres": "LOCAL_POSTGRES_REQUIRED=1 vitest run tests/postgres",
+    "db:migrate": "node local-db/migrate.mjs",
+    "test:watch": "vitest",
+    "test:live": "vitest run --config vitest.live.config.mts"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^0.468.0",
+    "motion": "^14.14.0",
+    "next": "^15.1.0",
+    "pg": "^8.23.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.7.2",
+    "vitest": "^5.1.2"
+  }
+}

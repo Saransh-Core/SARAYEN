@@ -1,0 +1,5 @@
+.venv/
+voices/
+samples/*.aiff
+__pycache__/
+whisper/
