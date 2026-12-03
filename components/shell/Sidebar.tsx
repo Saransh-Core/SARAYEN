@@ -1,14 +1,15 @@
 'use client';
 
-import { BadgeIndianRupee, Boxes, ClipboardList, FileText, Home, Mic, Settings, ShoppingBag, Store, Truck, Wallet, type LucideIcon } from 'lucide-react';
+import { BadgeIndianRupee, Boxes, ClipboardList, FileText, HelpCircle, Home, Mic, Settings, ShoppingBag, Store, Truck, Wallet, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { distributorMetrics, ordersForRole } from '../../lib/domain/selectors';
-import { NAV, PAGE_LABEL, href, type PageKey } from '../../lib/nav';
+import { PAGE_LABEL, href, type PageKey } from '../../lib/nav';
 import { BUSINESS } from '../../lib/personas';
 import { useDemo } from '../../lib/store/DemoProvider';
 import { LogoMark, Wordmark } from '../ui/Logo';
+import { OPEN_GUIDE_EVENT } from './OnboardingGuide';
 import { useRole, usePersona } from './RoleContext';
 import { getDataMode, pagesForMode } from '../../lib/data/mode';
 
@@ -51,6 +52,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const role = useRole();
   const persona = usePersona();
   const active = useActivePage();
+  const router = useRouter();
   const counts = useNavCounts();
   const mode = getDataMode();
   const items = pagesForMode(role, mode);
@@ -63,6 +65,16 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     else setInd((s) => ({ ...s, show: false }));
   }, [active, role]);
 
+  const openGuide = () => {
+    if (active !== 'overview') {
+      router.push(href(role, 'overview'));
+      setTimeout(() => window.dispatchEvent(new CustomEvent(OPEN_GUIDE_EVENT)), 120);
+    } else {
+      window.dispatchEvent(new CustomEvent(OPEN_GUIDE_EVENT));
+    }
+    onNavigate?.();
+  };
+
   return (
     <div className="sidebar-inner">
       <Link href="/" className="brand" aria-label="Sutr home" onClick={onNavigate}>
@@ -72,10 +84,13 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="business-card">
         <span className="business-badge">{mode === 'postgres' ? 'PG' : BUSINESS.initials}</span>
-        <div><b>{mode === 'postgres' ? 'SUTR workspace' : BUSINESS.name}</b><small>{mode === 'postgres' ? 'Local PostgreSQL' : 'Fictional demo business'}</small></div>
+        <div>
+          <b>{mode === 'postgres' ? 'SUTR Workspace' : BUSINESS.name}</b>
+          <small>{mode === 'postgres' ? 'Local PostgreSQL' : 'Demo wholesale business'}</small>
+        </div>
       </div>
 
-      <div className="side-caption">Workspace</div>
+      <div className="side-caption">Menu</div>
       <nav aria-label="Primary">
         <ul ref={listRef} className="nav-list">
           <span className="nav-indicator" style={{ transform: `translateY(${ind.y}px)`, height: ind.h, opacity: ind.show ? 1 : 0 }} aria-hidden />
@@ -97,6 +112,12 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="side-bottom">
+        {mode === 'demo' && (
+          <button type="button" className="side-help-btn" onClick={openGuide}>
+            <HelpCircle size={15} aria-hidden />
+            <span>Quick start guide</span>
+          </button>
+        )}
         <div className="profile">
           <span className="avatar">{persona.initials}</span>
           <div>

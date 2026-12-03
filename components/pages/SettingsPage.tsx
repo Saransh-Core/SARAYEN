@@ -37,7 +37,7 @@ export function SettingsPage() {
             <div><dt>Location</dt><dd>{BUSINESS.location}</dd></div>
             <div><dt>Account type</dt><dd>Fictional demo account</dd></div>
           </dl>
-          <p className="muted"><ShieldCheck size={14} aria-hidden /> Switching roles in the top bar only changes fictional demo data. Sign-in and local business access are separate from this demo session.</p>
+          <p className="muted"><ShieldCheck size={14} aria-hidden style={{ display: 'inline', verticalAlign: '-2px', marginRight: 5 }} />Switching roles in the top bar only changes fictional demo data. Sign-in and local business access are separate from this demo session.</p>
         </Panel>
         <Panel eyebrow="Voice" title="Speech & language">
           <div className="field">

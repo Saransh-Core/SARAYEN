@@ -73,7 +73,20 @@ export function OrdersPage() {
         <OrdersTable
           orders={rows}
           showRetailer={role !== 'retailer'}
-          empty={<EmptyState kind={q ? 'search' : 'orders'} title={q ? 'No orders match your search' : 'No orders in this view'} detail={q ? 'Try an order number or a shop name.' : 'Change the status filter to see other orders.'} action={create && !q ? <Button variant="primary" href={create}>Start an order</Button> : undefined} />}
+          empty={
+            <EmptyState
+              kind={q ? 'search' : 'orders'}
+              title={q ? 'No orders match your search' : 'No orders in this view'}
+              detail={q ? 'Try an order number or a shop name.' : 'Change the status filter to see other orders.'}
+              action={
+                q || filter !== 'all' ? (
+                  <Button variant="secondary" onClick={() => { setQ(''); setFilter('all'); }}>Show all orders</Button>
+                ) : create ? (
+                  <Button variant="primary" href={create}>Start an order</Button>
+                ) : undefined
+              }
+            />
+          }
         />
       </Panel>
     </Page>

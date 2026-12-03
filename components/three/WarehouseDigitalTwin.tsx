@@ -30,6 +30,7 @@ export function WarehouseDigitalTwin({
   compact = false,
 }: Props) {
   const [use3D, setUse3D] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
   const [expanded, setExpanded] = useState(true);
   const [preset, setPreset] = useState<TwinViewPreset>('overview');
   const [hovered, setHovered] = useState<Product | null>(null);
@@ -90,7 +91,12 @@ export function WarehouseDigitalTwin({
 
       {expanded && (
         use3D ? (
-          <div className={`stage-3d-viewport ${compact ? 'compact' : ''}`}>
+          <div className={`stage-3d-viewport ${compact ? 'compact' : ''}`} data-ready={sceneReady ? '1' : '0'}>
+            {!sceneReady && (
+              <div className="stage-3d-loading" aria-live="polite">
+                <span>Initializing 3D warehouse floor…</span>
+              </div>
+            )}
             <WarehouseStockScene
               products={products}
               activeOrdersCount={activeOrdersCount}
@@ -98,6 +104,7 @@ export function WarehouseDigitalTwin({
               selectedProductId={selectedProductId}
               onHoverProduct={setHovered}
               onSelectProduct={(p) => onSelectProduct?.(p)}
+              onReady={() => setSceneReady(true)}
             />
 
             <div className="stage-3d-dock">

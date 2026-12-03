@@ -67,7 +67,6 @@ export default function WarehouseStockScene({
     selectedRef.current = selectedProductId;
   }, [selectedProductId]);
 
-  // Serialize product stock/reorder signature so 3D racks rebuild only when stock actually changes
   const stockSignature = products.map((p) => `${p.id}:${p.stock}:${p.reorderLevel}`).join('|');
 
   useEffect(() => {
@@ -78,8 +77,8 @@ export default function WarehouseStockScene({
 
     const renderer = createIndustrialRenderer(container, isSoftwareGl, false);
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(PALETTE.abyss);
-    scene.fog = new THREE.FogExp2(PALETTE.abyss, 0.028);
+    scene.background = new THREE.Color(PALETTE.warehouseShadow);
+    scene.fog = new THREE.FogExp2(PALETTE.warehouseShadow, 0.024);
     const envTex = applyStudioEnvironment(renderer, scene);
 
     const camera = new THREE.PerspectiveCamera(
@@ -95,11 +94,11 @@ export default function WarehouseStockScene({
 
     const mats = createIndustrialMaterials(renderer, isSoftwareGl);
 
-    // Industrial 3-point lighting rig
-    scene.add(new THREE.HemisphereLight(PALETTE.iceBlue, PALETTE.deepOcean, 0.8));
+    // Natural warehouse daylight lighting
+    scene.add(new THREE.HemisphereLight(0xf6f3ea, 0x3b413e, 1.15));
 
-    const key = new THREE.DirectionalLight(0xf0fafc, 1.55);
-    key.position.set(11, 14, 9);
+    const key = new THREE.DirectionalLight(0xfff1dc, 1.85);
+    key.position.set(11, 15, 9);
     if (!isSoftwareGl) {
       key.castShadow = true;
       key.shadow.mapSize.set(1024, 1024);
@@ -112,28 +111,26 @@ export default function WarehouseStockScene({
     }
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0xd9735b, 0.55);
-    rim.position.set(-10, 6, -9);
-    scene.add(rim);
+    const coolFill = new THREE.DirectionalLight(0xd9e4df, 0.65);
+    coolFill.position.set(-10, 7, -9);
+    scene.add(coolFill);
 
-    const centerGlow = new THREE.PointLight(PALETTE.electricTeal, 15, 22, 1.7);
-    centerGlow.position.set(0, 4.2, 0);
-    scene.add(centerGlow);
+    const overheadLamp = new THREE.PointLight(0xfff2dc, 14, 24, 1.5);
+    overheadLamp.position.set(0, 4.8, 0);
+    scene.add(overheadLamp);
 
-    // Sealed floor
+    // Polished concrete floor
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(34, 34), mats.floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Overhead structural steel trusses
     for (const z of [4.2, -4.2]) {
       const truss = buildOverheadGantryTruss(13.6, 5.8, mats);
       truss.position.set(0, 0, z);
       scene.add(truss);
     }
 
-    // Central dispatch conveyor carrying live active order volume
     const conveyor = buildConveyorAssembly(13.5, 1.25, mats, { withScanGate: true, scanGateX: 0 });
     conveyor.rotation.y = Math.PI / 2;
     conveyor.position.set(0, 0, 0);
@@ -143,7 +140,7 @@ export default function WarehouseStockScene({
     const movingCartons: { mesh: THREE.Mesh; z: number }[] = [];
     const cartonGeo = new THREE.BoxGeometry(0.68, 0.48, 0.64);
     for (let i = 0; i < cartonCount; i++) {
-      const mat = i % 3 === 0 ? mats.cartonIceMat : mats.cartonTealMat;
+      const mat = i % 3 === 0 ? mats.cartonStaplesMat : mats.cartonKraftMat;
       const mesh = new THREE.Mesh(cartonGeo, mat);
       const z = -6.0 + (i / cartonCount) * 12.0;
       mesh.position.set(0, 0.78 + 0.24, z);
@@ -152,7 +149,6 @@ export default function WarehouseStockScene({
       movingCartons.push({ mesh, z });
     }
 
-    // Build 1:1 procedural storage rack bays for real products in state
     const bayHitTargets: THREE.Object3D[] = [];
     const bayHighlights = new Map<string, THREE.Mesh>();
     const displayed = products.slice(0, 10);
@@ -170,11 +166,10 @@ export default function WarehouseStockScene({
       bay.position.set(side * 4.5, 0, zOffset);
       scene.add(bay);
 
-      // Subtle floor selection pad beneath each bay (offset +0.025 Y to prevent Z-fighting)
       const padMat = new THREE.MeshBasicMaterial({
-        color: isLow ? PALETTE.terracottaGlow : PALETTE.electricTeal,
+        color: isLow ? PALETTE.safetyOrange : PALETTE.mutedTeal,
         transparent: true,
-        opacity: 0.14,
+        opacity: 0.16,
       });
       const pad = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.55), padMat);
       pad.rotation.x = -Math.PI / 2;
@@ -182,11 +177,7 @@ export default function WarehouseStockScene({
       scene.add(pad);
       bayHighlights.set(product.id, pad);
 
-      // Simplified invisible click proxy box for fast, accurate raycasting
-      const proxy = new THREE.Mesh(
-        new THREE.BoxGeometry(1.75, 3.7, 2.45),
-        new THREE.MeshBasicMaterial({ visible: false }),
-      );
+      const proxy = new THREE.Mesh(new THREE.BoxGeometry(1.75, 3.7, 2.45), new THREE.MeshBasicMaterial({ visible: false }));
       proxy.position.set(side * 4.5, 1.85, zOffset);
       proxy.userData = { productId: product.id };
       scene.add(proxy);
@@ -197,11 +188,11 @@ export default function WarehouseStockScene({
       renderer.compile(scene, camera);
     }
 
-    // Interactive orbit yaw drag + throttled hover/click raycasting
     const raycaster = new THREE.Raycaster();
     let hoveredId: string | null = null;
     let dragging = false;
     let dragStartX = 0;
+    let totalDragPx = 0;
     let orbitYaw = 0;
     let targetYaw = 0;
     let lastRaycast = 0;
@@ -219,12 +210,14 @@ export default function WarehouseStockScene({
     const onPointerDown = (e: PointerEvent) => {
       dragging = true;
       dragStartX = e.clientX;
+      totalDragPx = 0;
     };
 
     const onPointerMove = (e: PointerEvent) => {
       if (dragging) {
         const dx = e.clientX - dragStartX;
         dragStartX = e.clientX;
+        totalDragPx += Math.abs(dx);
         targetYaw = Math.max(-0.85, Math.min(0.85, targetYaw + dx * 0.005));
         return;
       }
@@ -245,6 +238,7 @@ export default function WarehouseStockScene({
     };
 
     const onClick = (e: MouseEvent) => {
+      if (totalDragPx > 6) return;
       const hit = pickProduct(e.clientX, e.clientY);
       if (hit) onSelectRef.current(hit);
     };
@@ -265,33 +259,33 @@ export default function WarehouseStockScene({
     ro.observe(container);
 
     let inView = true;
-    const io = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView && !document.hidden) loop.start();
-      else loop.pause();
-    }, { threshold: 0.05 });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && !document.hidden) loop.start();
+        else loop.pause();
+      },
+      { threshold: 0.05 },
+    );
     io.observe(container);
 
     const loop = createPacedRenderLoop(
       renderer,
       (dt, elapsed) => {
-        // Move conveyor & dispatch cartons
-        const speed = activeOrdersCount > 0 ? 1.15 : 0.35;
-        mats.beltTexture.offset.x = (elapsed * 0.42 * speed) % 1;
+        const speed = activeOrdersCount > 0 ? 1.05 : 0.3;
+        mats.beltTexture.offset.x = (elapsed * 0.38 * speed) % 1;
         for (const item of movingCartons) {
           item.z += speed * dt;
           if (item.z > 6.2) item.z = -6.2;
           item.mesh.position.z = item.z;
         }
 
-        // Highlight hovered or selected rack floor pads
         bayHighlights.forEach((pad, id) => {
           const mat = pad.material as THREE.MeshBasicMaterial;
           const active = id === hoveredId || id === selectedRef.current;
-          mat.opacity = THREE.MathUtils.damp(mat.opacity, active ? 0.58 : 0.14, 8, dt);
+          mat.opacity = THREE.MathUtils.damp(mat.opacity, active ? 0.56 : 0.16, 8, dt);
         });
 
-        // Smooth camera damping with gentle orbit yaw
         orbitYaw = THREE.MathUtils.damp(orbitYaw, targetYaw, 5, dt);
         const preset = PRESETS[presetRef.current];
         const baseX = preset.pos[0];
@@ -333,7 +327,6 @@ export default function WarehouseStockScene({
       renderer.domElement.removeEventListener('click', onClick);
       disposeSceneGraph(scene, renderer, envTex);
     };
-    // Rebuild 3D bays when real inventory counts or active orders change
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stockSignature, activeOrdersCount]);
 

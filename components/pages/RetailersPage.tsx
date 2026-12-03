@@ -43,7 +43,12 @@ export function RetailersPage() {
       />
       <div className="toolbar plain"><SearchBox value={q} onChange={setQ} label="Search retailers" placeholder="Search by shop, area or city" /></div>
       {list.length === 0 ? (
-        <EmptyState kind={q ? 'search' : 'retailers'} title={q ? 'No retailers found' : 'No retailers yet'} detail={q ? 'Try a different shop name or area.' : 'Add your first retailer to start taking orders.'} />
+        <EmptyState
+          kind={q ? 'search' : 'retailers'}
+          title={q ? 'No retailers found' : 'No retailers yet'}
+          detail={q ? 'Try a different shop name or area.' : 'Add your first retailer to start taking orders.'}
+          action={q ? <Button variant="secondary" onClick={() => setQ('')}>Clear search</Button> : role === 'distributor' ? <Button variant="primary" onClick={() => setAdding(true)}>Add retailer</Button> : undefined}
+        />
       ) : (
         <Stagger className="card-grid" gap={0.05}>
           {list.map((r) => {

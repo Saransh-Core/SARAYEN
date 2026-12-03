@@ -1,11 +1,11 @@
-/* Embedded 3D Operational Stages (Distributor Warehouse, Live Stock Map, Delivery Route Topology) */
+/* Embedded 3D Operational Stages (Realistic Industrial Warehouse & Route Overview) */
 .stage-3d-wrap {
   position: relative;
   border-radius: var(--r-md);
   overflow: hidden;
-  border: 1px solid var(--line-dark-strong);
-  background: var(--deep-ocean);
-  color: var(--on-dark);
+  border: 1px solid var(--border-strong);
+  background: var(--charcoal);
+  color: var(--warm-white);
 }
 
 .stage-3d-header {
@@ -14,9 +14,9 @@
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 14px 20px;
-  background: rgba(0, 33, 36, 0.92);
-  border-bottom: 1px solid var(--line-dark);
+  padding: 13px 18px;
+  background: var(--charcoal);
+  border-bottom: 1px solid rgba(165, 170, 165, 0.18);
 }
 
 .stage-3d-heading {
@@ -25,19 +25,18 @@
 }
 
 .stage-3d-eyebrow {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--electric-teal);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--concrete);
 }
 
 .stage-3d-title {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--on-dark);
-  line-height: 1.15;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--warm-white);
+  line-height: 1.2;
 }
 
 .stage-3d-controls {
@@ -53,36 +52,36 @@
   gap: 6px;
   height: 32px;
   padding: 0 12px;
-  border-radius: var(--r-xs);
-  border: 1px solid var(--line-dark-strong);
-  background: rgba(2, 73, 80, 0.65);
-  color: var(--ice-blue);
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(165, 170, 165, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--warm-white);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background 0.16s, border-color 0.16s, color 0.16s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 .stage-3d-btn:hover {
-  background: var(--dark-teal);
-  border-color: var(--electric-teal);
-  color: var(--on-dark);
+  background: var(--industrial-green);
+  border-color: var(--industrial-green);
+  color: var(--warm-white);
 }
 .stage-3d-btn.is-active {
-  background: var(--electric-teal);
-  border-color: var(--electric-teal);
-  color: var(--deep-ocean);
+  background: var(--safety-orange);
+  border-color: var(--safety-orange);
+  color: var(--charcoal);
 }
 
 .stage-3d-viewport {
   position: relative;
   width: 100%;
-  height: 340px;
-  background: var(--deep-ocean-abyss);
+  height: 330px;
+  background: #2C3330;
   overflow: hidden;
 }
 
 .stage-3d-viewport.compact {
-  height: 290px;
+  height: 280px;
 }
 
 .stage-3d-canvas {
@@ -90,24 +89,40 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.stage-3d-viewport[data-ready='1'] .stage-3d-canvas {
+  opacity: 1;
+}
+.stage-3d-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: #232A27;
+  color: var(--concrete);
+  font-size: 13px;
+  font-weight: 500;
 }
 
-/* Solid translucent bottom telemetry dock — zero backdrop-filter over WebGL */
+/* Solid translucent bottom bar — zero backdrop-filter over WebGL */
 .stage-3d-dock {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
   z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 10px 14px;
+  padding: 9px 14px;
   border-radius: var(--r-sm);
-  background: rgba(0, 33, 36, 0.9);
-  border: 1px solid var(--line-dark-strong);
+  background: rgba(32, 39, 37, 0.92);
+  border: 1px solid rgba(165, 170, 165, 0.25);
   pointer-events: auto;
 }
 
@@ -132,28 +147,28 @@
   border-radius: 2px;
   display: inline-block;
 }
-.legend-swatch.teal { background: var(--electric-teal); }
-.legend-swatch.ice { background: var(--ice-blue); }
-.legend-swatch.terracotta { background: var(--terracotta-bright); }
+.legend-swatch.teal { background: var(--muted-teal); }
+.legend-swatch.ice { background: var(--warm-white); }
+.legend-swatch.terracotta { background: var(--safety-orange); }
 
 .stage-3d-inspect {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-size: 12.5px;
-  color: var(--on-dark);
+  color: var(--warm-white);
 }
 .stage-3d-inspect strong {
-  color: var(--ice-blue);
+  color: var(--safety-orange);
   font-weight: 600;
 }
 
-/* Graceful 2D architectural fallback for mobile / reduced-motion / no-WebGL */
+/* Fast 2D floor map fallback for mobile / reduced-motion / no-WebGL */
 .stage-3d-fallback {
   display: grid;
-  gap: 14px;
-  padding: 20px;
-  background: linear-gradient(180deg, rgba(2, 73, 80, 0.35), rgba(0, 33, 36, 0.85));
+  gap: 12px;
+  padding: 18px;
+  background: #252C29;
 }
 
 .fallback-bay-grid {
@@ -167,39 +182,40 @@
   gap: 6px;
   padding: 12px;
   border-radius: var(--r-sm);
-  border: 1px solid var(--line-dark);
-  background: rgba(0, 49, 53, 0.85);
+  border: 1px solid rgba(165, 170, 165, 0.22);
+  background: rgba(32, 39, 37, 0.9);
   text-align: left;
-  color: var(--on-dark);
-  transition: border-color 0.16s;
+  color: var(--warm-white);
+  transition: border-color 0.15s;
 }
 .fallback-bay:hover {
-  border-color: var(--electric-teal);
+  border-color: var(--safety-orange);
 }
 .fallback-bay.is-low {
-  border-color: rgba(150, 71, 52, 0.72);
+  border-color: rgba(229, 138, 53, 0.72);
 }
 .fallback-bay-bar {
   height: 5px;
   width: 100%;
-  background: rgba(175, 221, 229, 0.14);
+  background: rgba(242, 240, 233, 0.14);
   overflow: hidden;
+  border-radius: 2px;
 }
 .fallback-bay-bar i {
   display: block;
   height: 100%;
-  background: var(--electric-teal);
+  background: var(--muted-teal);
 }
 .fallback-bay.is-low .fallback-bay-bar i {
-  background: var(--terracotta-bright);
+  background: var(--safety-orange);
 }
 .fallback-bay small {
-  color: var(--on-dark-muted);
+  color: var(--concrete);
   font-family: var(--font-code);
   font-size: 11px;
 }
 
 @media (max-width: 760px) {
-  .stage-3d-viewport { height: 240px; }
+  .stage-3d-viewport { height: 230px; }
   .stage-3d-dock { left: 10px; right: 10px; bottom: 10px; padding: 8px 10px; }
 }

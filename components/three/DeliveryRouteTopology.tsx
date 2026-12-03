@@ -17,6 +17,7 @@ interface Props {
 export function DeliveryRouteTopology({ stops, title = 'Live Dispatch & Route Topology' }: Props) {
   const router = useRouter();
   const [use3D, setUse3D] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
   const [expanded, setExpanded] = useState(true);
   const [hovered, setHovered] = useState<RouteStopNode | null>(null);
 
@@ -53,11 +54,17 @@ export function DeliveryRouteTopology({ stops, title = 'Live Dispatch & Route To
 
       {expanded && (
         use3D ? (
-          <div className="stage-3d-viewport compact">
+          <div className="stage-3d-viewport compact" data-ready={sceneReady ? '1' : '0'}>
+            {!sceneReady && (
+              <div className="stage-3d-loading" aria-live="polite">
+                <span>Initializing 3D route topology…</span>
+              </div>
+            )}
             <DeliveryRouteScene
               stops={stops}
               onHoverStop={setHovered}
               onSelectStop={(stop) => router.push(stop.href)}
+              onReady={() => setSceneReady(true)}
             />
 
             <div className="stage-3d-dock">

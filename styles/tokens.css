@@ -1,77 +1,95 @@
 /*
-  SUTR Industrial Design System
+  SUTR — Realistic Industrial Distribution Design System
+  "One thread, from godown to gali."
   Exact Brand Palette:
-    Deep Ocean:       #003135
-    Dark Teal:        #024950
-    Burnt Terracotta: #964734
-    Electric Teal:    #0FA4AF
-    Ice Blue:         #AFDDE5
-  Every foreground/background pair meets WCAG AA contrast (>= 4.5:1 body text).
+    Deep Charcoal:    #202725
+    Industrial Green: #23483D
+    Concrete Grey:    #A5AAA5
+    Warm White:       #F2F0E9
+    Safety Orange:    #E58A35
+    Muted Teal:       #397D78
+  Design Philosophy: 70% usability, 20% visual sophistication, 10% purposeful animation.
+  All foreground/background pairs meet WCAG AA contrast (>= 4.5:1 body text).
 */
 :root {
-  /* Core 5 Brand Colours */
-  --deep-ocean: #003135;
-  --deep-ocean-abyss: #002124;
-  --dark-teal: #024950;
-  --dark-teal-elev: #035962;
-  --electric-teal: #0FA4AF;
-  --electric-teal-deep: #0B7F88; /* WCAG AA 4.8:1 on white */
-  --ice-blue: #AFDDE5;
-  --ice-white: #EFF8FA;
-  --terracotta: #964734;
-  --terracotta-bright: #B85A43;
-  --terracotta-soft: #F7ECE9;
+  /* Core 6 Brand Colours */
+  --charcoal: #202725;
+  --charcoal-deep: #161B19;
+  --industrial-green: #23483D;
+  --industrial-green-deep: #1A372E;
+  --concrete: #A5AAA5;
+  --warm-white: #F2F0E9;
+  --safety-orange: #E58A35;
+  --safety-orange-text: #9E500E; /* WCAG AA 5.5:1 on white */
+  --safety-orange-soft: #FCF1E5;
+  --muted-teal: #397D78;
+  --muted-teal-text: #255A56; /* WCAG AA 7.4:1 on white */
+  --muted-teal-soft: #E6F1F0;
 
-  /* Operational Ice-Light Surfaces (derived strictly from #AFDDE5 & #003135) */
-  --canvas: #EDF5F7;
+  /* Backward-compatible semantic aliases mapped cleanly to the new industrial palette */
+  --deep-ocean: var(--charcoal);
+  --deep-ocean-abyss: var(--charcoal-deep);
+  --dark-teal: var(--industrial-green);
+  --dark-teal-elev: #2C5A4C;
+  --electric-teal: var(--muted-teal);
+  --electric-teal-deep: var(--muted-teal-text);
+  --ice-blue: #D7DDD9;
+  --ice-white: var(--warm-white);
+  --terracotta: var(--safety-orange-text);
+  --terracotta-bright: var(--safety-orange);
+  --terracotta-soft: var(--safety-orange-soft);
+
+  /* Operational Warm-White Surfaces (calm, glare-free commercial SaaS workspace) */
+  --canvas: #F2F0E9;
   --surface: #FFFFFF;
-  --surface-subtle: #F4F9FA;
-  --surface-raised: #E4F0F3;
-  --border-subtle: #CFE2E7;
-  --border-strong: #A6C8D0;
+  --surface-subtle: #F8F7F2;
+  --surface-raised: #EAE7DD;
+  --border-subtle: #DEDBD0;
+  --border-strong: #C2C5BF;
 
   /* Ink Hierarchy */
-  --ink: #003135;           /* Deep Ocean — 13.8:1 on #FFFFFF */
-  --ink-secondary: #1D4B50; /* 8.4:1 on #FFFFFF */
-  --ink-muted: #436B70;     /* 5.5:1 on #EDF5F7 */
-  --on-dark: #EFF8FA;
-  --on-dark-muted: #AFDDE5;
-  --on-dark-dim: rgba(175, 221, 229, 0.68);
+  --ink: #202725;           /* Deep Charcoal — 14.8:1 on #FFFFFF */
+  --ink-secondary: #3C4542; /* 9.6:1 on #FFFFFF */
+  --ink-muted: #58625E;     /* 6.1:1 on #F2F0E9 */
+  --on-dark: #F2F0E9;
+  --on-dark-muted: #C6CCC7;
+  --on-dark-dim: rgba(242, 240, 233, 0.7);
   --line: var(--border-subtle);
-  --line-dark: rgba(175, 221, 229, 0.16);
-  --line-dark-strong: rgba(15, 164, 175, 0.42);
+  --line-dark: rgba(242, 240, 233, 0.14);
+  --line-dark-strong: rgba(165, 170, 165, 0.34);
 
-  /* Semantic Status (no hue-only signaling; paired with explicit text labels) */
-  --good: #024950;
-  --good-bg: #DAF0F3;
-  --warn: #7C3827;
-  --warn-bg: #F6E7E3;
-  --bad: #802D1D;
-  --bad-bg: #F5DDD8;
-  --info: #024950;
-  --info-bg: #D5ECEF;
-  --neutral: #2B5459;
-  --neutral-bg: #E2EEF1;
-  --live-mic: #964734;
+  /* Semantic Status (paired with explicit icons & text labels — never color-only) */
+  --good: #23483D;
+  --good-bg: #E4EFEA;
+  --warn: #8F470B;
+  --warn-bg: #FCEFD9;
+  --bad: #992F22;
+  --bad-bg: #FBE9E7;
+  --info: #255A56;
+  --info-bg: #E4F0EF;
+  --neutral: #454E4B;
+  --neutral-bg: #EAECE9;
+  --live-mic: #E58A35;
 
-  /* Typography */
-  --font-display: var(--font-serif), Georgia, serif;
+  /* Typography: Crisp readable sans-serif for operations; editorial serif selectively for marketing headlines */
+  --font-display: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: var(--font-serif), Georgia, serif;
   --font-ui: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-code: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 
-  /* Architectural Geometry (crisp industrial corners, avoiding bloated pill cards) */
-  --r-xs: 2px;
-  --r-sm: 4px;
-  --r-md: 6px;
-  --r-lg: 8px;
-  --r-xl: 10px;
+  /* Grounded Commercial Geometry */
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
 
-  /* Controlled Single-Elevation Shadows */
-  --shadow-1: 0 1px 2px rgba(0, 49, 53, 0.06);
-  --shadow-2: 0 10px 28px -12px rgba(0, 49, 53, 0.18), 0 2px 6px rgba(0, 49, 53, 0.05);
-  --shadow-3: 0 24px 64px -20px rgba(0, 33, 36, 0.55);
+  /* Subtle Single-Elevation Shadows */
+  --shadow-1: 0 1px 2px rgba(32, 39, 37, 0.06);
+  --shadow-2: 0 8px 24px -10px rgba(32, 39, 37, 0.14), 0 2px 6px rgba(32, 39, 37, 0.04);
+  --shadow-3: 0 18px 44px -16px rgba(22, 27, 25, 0.36);
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --sidebar-w: 264px;
-  --topbar-h: 64px;
+  --sidebar-w: 256px;
+  --topbar-h: 62px;
 }

@@ -3,7 +3,7 @@ import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { Providers } from '../components/Providers';
 import './globals.css';
 
-// Self-hosted at build time by next/font: editorial serif display, geometric sans UI, tabular mono numerals.
+// Self-hosted at build time: Plus Jakarta Sans for clean operational interfaces, Fraunces selectively for marketing headlines, JetBrains Mono for numbers & SKUs.
 const serif = Fraunces({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
@@ -25,11 +25,12 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: 'SUTR — Distribution. Reimagined.', template: '%s · SUTR' },
-  description: 'The intelligent 3D voice-first operating system for modern distribution — connecting distributors, salesmen, retailers and delivery teams.',
+  title: { default: 'SUTR — One thread, from godown to gali.', template: '%s · SUTR' },
+  description:
+    'Voice-first distribution operating system for India’s FMCG ecosystem — connecting distributors, salesmen, shopkeepers, and delivery teams in plain language.',
 };
 
-export const viewport: Viewport = { themeColor: '#003135', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#202725', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

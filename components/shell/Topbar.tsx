@@ -13,6 +13,7 @@ import { EmptyNotices } from './EmptyNotices';
 import { Popover } from '../ui/Popover';
 import { useRole } from './RoleContext';
 import { useActivePage } from './Sidebar';
+import { SmartSearch } from './SmartSearch';
 import { getDataMode } from '../../lib/data/mode';
 
 export function Topbar({ onMenu }: { onMenu: () => void }) {
@@ -56,71 +57,90 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
       </div>
 
       <div className="topbar-right">
-        <span className="demo-pill" title={postgres ? 'Persistent records in local PostgreSQL' : 'All records are fictional and reset when you close the tab'}>
-          <span aria-hidden />
-          {postgres ? 'Local PostgreSQL' : 'Demo session'}
+        <SmartSearch />
+
+        <span
+          className="demo-pill"
+          title={postgres ? 'Connected to local PostgreSQL database' : 'Interactive sample business — changes reset on tab close'}
+        >
+          {postgres ? 'Live database' : 'Demo mode'}
         </span>
 
-        {!postgres && <Popover
-          open={roleOpen}
-          onClose={() => setRoleOpen(false)}
-          label="Switch demo role"
-          trigger={
-            <button className="role-btn" data-popover-trigger aria-haspopup="dialog" aria-expanded={roleOpen} onClick={() => setRoleOpen((o) => !o)}>
-              <span className="avatar sm">{PERSONAS[role].initials}</span>
-              <span className="role-btn-text">{ROLE_LABEL[role]}</span>
-              <ChevronDown size={14} aria-hidden className={roleOpen ? 'flip' : ''} />
-            </button>
-          }
-        >
-          <div className="menu">
-            <div className="menu-caption">View Sutr as</div>
-            {ROLES.map((r) => (
-              <button key={r} className={`menu-item ${r === role ? 'is-active' : ''}`} onClick={() => switchRole(r)}>
-                <span className="avatar sm">{PERSONAS[r].initials}</span>
-                <span>
-                  <b>{ROLE_LABEL[r]}</b>
-                  <small>{PERSONAS[r].name}</small>
-                </span>
-                {r === role && <Check size={15} aria-hidden />}
+        {!postgres && (
+          <Popover
+            open={roleOpen}
+            onClose={() => setRoleOpen(false)}
+            label="Switch role view"
+            trigger={
+              <button className="role-btn" data-popover-trigger aria-haspopup="dialog" aria-expanded={roleOpen} onClick={() => setRoleOpen((o) => !o)}>
+                <span className="avatar sm">{PERSONAS[role].initials}</span>
+                <span className="role-btn-text">{ROLE_LABEL[role]}</span>
+                <ChevronDown size={14} aria-hidden className={roleOpen ? 'flip' : ''} />
               </button>
-            ))}
-            <p className="menu-foot">Demo roles only — this is not sign-in or access control.</p>
-          </div>
-        </Popover>}
+            }
+          >
+            <div className="menu">
+              <div className="menu-caption">Switch workspace role</div>
+              {ROLES.map((r) => (
+                <button key={r} className={`menu-item ${r === role ? 'is-active' : ''}`} onClick={() => switchRole(r)}>
+                  <span className="avatar sm">{PERSONAS[r].initials}</span>
+                  <span>
+                    <b>{ROLE_LABEL[r]}</b>
+                    <small>{PERSONAS[r].name}</small>
+                  </span>
+                  {r === role && <Check size={15} aria-hidden />}
+                </button>
+              ))}
+              <p className="menu-foot">Demo preview mode — switch roles anytime to see how each person works.</p>
+            </div>
+          </Popover>
+        )}
 
-        {!postgres && <Popover
-          open={bellOpen}
-          onClose={() => setBellOpen(false)}
-          label="Notifications"
-          trigger={
-            <button className="icon-btn bell-btn" data-popover-trigger aria-label={`Notifications${notices.length ? `, ${notices.length} items` : ''}`} aria-haspopup="dialog" aria-expanded={bellOpen} onClick={() => setBellOpen((o) => !o)}>
-              <Bell size={19} />
-              {notices.length > 0 && <i className="bell-dot" aria-hidden />}
-            </button>
-          }
-        >
-          <div className="notices">
-            <div className="menu-caption">Needs your attention</div>
-            {notices.length === 0 ? (
-              <EmptyNotices />
-            ) : (
-              <ul>
-                {notices.slice(0, 7).map((n) => (
-                  <li key={n.id}>
-                    <Link href={n.href} className="notice" onClick={() => setBellOpen(false)}>
-                      <i className={`notice-dot tone-${n.tone}`} aria-hidden />
-                      <span>
-                        <b>{n.title}</b>
-                        <small>{n.detail}</small>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </Popover>}
+        {!postgres && (
+          <Popover
+            open={bellOpen}
+            onClose={() => setBellOpen(false)}
+            label="Alerts and notifications"
+            trigger={
+              <button
+                className="icon-btn bell-btn"
+                data-popover-trigger
+                aria-label={`Alerts${notices.length ? `, ${notices.length} items needing attention` : ''}`}
+                aria-haspopup="dialog"
+                aria-expanded={bellOpen}
+                onClick={() => setBellOpen((o) => !o)}
+              >
+                <Bell size={18} />
+                {notices.length > 0 && (
+                  <span className="bell-count" aria-hidden>
+                    {notices.length > 9 ? '9+' : notices.length}
+                  </span>
+                )}
+              </button>
+            }
+          >
+            <div className="notices">
+              <div className="menu-caption">Needs your attention ({notices.length})</div>
+              {notices.length === 0 ? (
+                <EmptyNotices />
+              ) : (
+                <ul>
+                  {notices.slice(0, 7).map((n) => (
+                    <li key={n.id}>
+                      <Link href={n.href} className="notice" onClick={() => setBellOpen(false)}>
+                        <i className={`notice-dot tone-${n.tone}`} aria-hidden />
+                        <span>
+                          <b>{n.title}</b>
+                          <small>{n.detail}</small>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </Popover>
+        )}
       </div>
     </header>
   );

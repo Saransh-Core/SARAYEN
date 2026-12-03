@@ -67,35 +67,49 @@ export function VoiceDesk({ persistence }: { persistence?: PersistentVoiceContex
   return (
     <Page className="voice-page">
       <PageHeader
-        eyebrow={`SUTR VOICE AGENT · ${role.toUpperCase()}`}
-        title={<>Run the day by <em>speaking.</em></>}
-        detail="Speak or type in Hindi, Hinglish or English. The agent shows what it understood, asks when something is unclear, and only changes records after you confirm."
+        eyebrow={`Voice assistant · ${role}`}
+        title="Speak your orders, stock checks, and deliveries"
+        detail="Speak or type naturally in Hindi, Hinglish, or English. SUTR shows what it understood and always asks for your OK before changing any order or stock count."
       />
 
-      <section className={`stage stage-${orbState}`} aria-label="Voice agent">
+      <section className={`stage stage-${orbState}`} aria-label="Voice assistant">
         <div className="stage-grain" aria-hidden />
         <div className="stage-status" aria-live="polite">
           <span className={`mic-indicator ${v.micOn ? 'on' : ''}`} aria-hidden />
           <span>{v.phase === 'awaiting' && v.pending?.kind === 'confirm' ? 'Waiting for your confirmation' : PHASE_LABEL[v.phase]}</span>
+          {(listening || v.speaking) && (
+            <span className={`voice-eq ${listening ? 'is-listening' : 'is-speaking'}`} aria-hidden>
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
         </div>
 
-        <VoiceOrb state={orbState} level={v.level} label={`Voice orb: ${PHASE_LABEL[v.phase].toLowerCase()}`} />
+        <VoiceOrb state={orbState} level={v.level} label={`Voice status: ${PHASE_LABEL[v.phase].toLowerCase()}`} />
 
         <div className="stage-transcript" aria-live="polite">
           {listening ? (
-            <p className="transcript live">{v.interim || <span className="placeholder">Say something like “das carton Maggi bhej do”…</span>}</p>
+            <p className="transcript live">{v.interim || <span className="placeholder">Listening… try “das carton Maggi bhej do”</span>}</p>
           ) : v.interim && (v.phase === 'transcribing' || v.phase === 'thinking') ? (
             <p className="transcript">“{v.interim}”</p>
           ) : v.lastReply && v.phase !== 'idle' ? (
             <p className="transcript reply">{v.lastReply.text}</p>
           ) : (
-            <p className="transcript placeholder">Tap the microphone to speak</p>
+            <p className="transcript placeholder">Tap the microphone or type below to start</p>
           )}
         </div>
 
         <div className="stage-controls">
           <Magnetic>
-            <button className={`mic-btn ${listening ? 'is-on' : ''}`} onClick={toggle} disabled={micDisabled || v.phase === 'transcribing' || v.phase === 'thinking' || v.phase === 'executing'} aria-pressed={listening} aria-label={listening ? 'Stop listening' : 'Start speaking'}>
+            <button
+              className={`mic-btn ${listening ? 'is-on' : ''}`}
+              onClick={toggle}
+              disabled={micDisabled || v.phase === 'transcribing' || v.phase === 'thinking' || v.phase === 'executing'}
+              aria-pressed={listening}
+              aria-label={listening ? 'Stop listening' : 'Start speaking'}
+            >
               <span className="mic-btn-ring" aria-hidden />
               {listening ? <Square size={22} fill="currentColor" /> : micDisabled ? <MicOff size={24} /> : <Mic size={26} />}
             </button>

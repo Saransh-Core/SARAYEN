@@ -22,58 +22,58 @@ code { font-family: var(--font-code); }
 
 :focus { outline: none; }
 :focus-visible {
-  outline: 2px solid var(--electric-teal);
+  outline: 2px solid var(--industrial-green);
   outline-offset: 2px;
   border-radius: var(--r-sm);
-  box-shadow: 0 0 0 4px rgba(15, 164, 175, 0.24);
+  box-shadow: 0 0 0 4px rgba(35, 72, 61, 0.22);
 }
-::selection { background: var(--electric-teal); color: var(--deep-ocean); }
+::selection { background: var(--industrial-green); color: var(--warm-white); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip-link { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--deep-ocean); color: var(--on-dark); padding: 10px 16px; border: 1px solid var(--electric-teal); border-radius: var(--r-sm); transition: top 0.2s var(--ease); }
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--charcoal); color: var(--warm-white); padding: 10px 16px; border: 1px solid var(--safety-orange); border-radius: var(--r-sm); transition: top 0.18s var(--ease); }
 .skip-link:focus { top: 12px; }
 
-/* Editorial Display & Geometric UI Typography */
+/* Clear Sans-Serif Operational Typography (editorial serif reserved strictly for marketing headlines) */
 .display {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(32px, 3.8vw, 48px);
-  line-height: 1.06;
-  letter-spacing: -0.022em;
-  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
   text-wrap: balance;
 }
-.display em, .landing-title em, h2 em { font-style: italic; color: var(--terracotta); }
-.lede { color: var(--ink-secondary); font-size: 15.5px; max-width: 64ch; margin-top: 10px; }
+.display em { font-style: normal; color: var(--industrial-green); }
+.landing-title em { font-style: italic; color: var(--safety-orange); }
+.lede { color: var(--ink-secondary); font-size: 15px; max-width: 66ch; margin-top: 6px; }
 .eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
   font-weight: 600;
-  color: var(--electric-teal-deep);
+  color: var(--muted-teal-text);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: 8px;
+  margin-bottom: 6px;
 }
-.eyebrow.on-dark { color: var(--ice-blue); }
+.eyebrow.on-dark { color: var(--concrete); }
 .muted { color: var(--ink-muted); }
 
 /* Tabular Numerals & Monospace Identifiers */
 .mono, .mono-title { font-family: var(--font-code); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.mono-title { font-family: var(--font-display); letter-spacing: -0.015em; }
+.mono-title { font-family: var(--font-code); font-weight: 600; letter-spacing: -0.02em; }
 .num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: 'tnum' 1, 'lnum' 1; letter-spacing: -0.005em; }
-.num.big { font-family: var(--font-display); font-size: 30px; line-height: 1.1; letter-spacing: -0.015em; }
+.num.big { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
 .panel-title, .dialog-title, h2.sub, h3.sub {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 1.18;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.25;
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: var(--charcoal);
 }
-h3.sub { font-size: 19px; margin: 24px 0 10px; }
+h3.sub { font-size: 16.5px; margin: 20px 0 8px; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 .spin { animation: spin 0.9s linear infinite; }
@@ -90,8 +90,8 @@ h3.sub { font-size: 19px; margin: 24px 0 10px; }
 }
 
 @media print {
-  .sidebar, .topbar, .tabbar, .page-actions, .back-link, .toast-region, .cursor-halo, .btn, .stage-3d-wrap { display: none !important; }
-  body { background: #fff; color: #003135; }
+  .sidebar, .topbar, .tabbar, .page-actions, .back-link, .toast-region, .cursor-halo, .btn, .stage-3d-wrap, .onboarding-banner { display: none !important; }
+  body { background: #fff; color: #202725; }
   .shell { display: block; }
   .page { padding: 0; max-width: none; }
   .invoice-doc { box-shadow: none; border: 0; }
